@@ -23,7 +23,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: ${{ runner.os }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-modules-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
       - run: npx prettier . --check
       - run: npm run build
       - uses: actions/cache@v4
@@ -52,9 +52,8 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: ${{ runner.os }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-moduels-${{ hashFiles('**/package-lock.json') }}
       - run: npm install -g npm@latest
-      - run: npm i
       - run: mv apps/genomicsdb/dev.build.env.local apps/genomicsdb/.env.local
       - run: npx lerna run build-genomicsdb
 
@@ -72,14 +71,13 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: ${{ runner.os }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
       - uses: actions/cache@v4
         with:
           path: |
             **/dist
           key: package-dists
       - run: npm install -g npm@latest
-      - run: npm i
       - run: npx lerna run build-niagads-main
 
   build-adsp:
@@ -96,14 +94,13 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: ${{ runner.os }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
       - uses: actions/cache@v4
         with:
           path: |
             **/dist
           key: package-dists
       - run: npm install -g npm@latest
-      - run: npm i
       - run: npx lerna run build-adsp
 
   build-open-access-api-client:
@@ -120,7 +117,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: ${{ runner.os }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
       - uses: actions/cache@v4
         with:
           path: |
@@ -143,12 +140,11 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: ${{ runner.os }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
       - uses: actions/cache@v4
         with:
           path: |
             **/dist
           key: package-dists
       - run: npm install -g npm@latest
-      - run: npm i
       - run: npx lerna run build-genome-browser
