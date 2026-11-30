@@ -30,7 +30,7 @@ jobs:
         with:
           path: |
             **/dist
-          key: package-dists-${{ hashFiles('**/index.d.ts') }}
+          key: package-dists-${{ github.run_number }}
 
   build-genomics-db:
     name: Build GenomicsDB
@@ -47,7 +47,7 @@ jobs:
         with:
           path: |
             **/dist
-          key: package-dists
+          key: package-dists-${{ github.run_number }}
       - uses: actions/cache@v4
         with:
           path: |
@@ -76,7 +76,7 @@ jobs:
         with:
           path: |
             **/dist
-          key: package-dists
+          key: package-dists-${{ github.run_number }}
       - run: npx lerna run build-niagads-main
 
   build-adsp:
@@ -99,7 +99,7 @@ jobs:
         with:
           path: |
             **/dist
-          key: package-dists
+          key: package-dists-${{ github.run_number }}
       - run: npx lerna run build-adsp
 
   build-open-access-api-client:
@@ -122,7 +122,7 @@ jobs:
         with:
           path: |
             **/dist
-          key: package-dists
+          key: package-dists-${{ github.run_number }}
       - run: mv apps/open-access-api-client/dev.build.env.local apps/open-access-api-client/.env.local
       - run: npx lerna run build-open-access-api-client
 
@@ -146,6 +146,6 @@ jobs:
         with:
           path: |
             **/dist
-          key: package-dists
+          key: package-dists-${{ github.run_number }}
       - run: mv apps/igvbrowser/dev.build.env.local apps/igvbrowser/.env.local
       - run: npx lerna run build-genome-browser
