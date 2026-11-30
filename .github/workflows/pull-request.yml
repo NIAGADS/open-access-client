@@ -23,7 +23,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: ${{ runner.os }}-node-modules-${{ env.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
       - run: npx prettier . --check
       - run: npm run build
       - uses: actions/cache@v4
@@ -147,4 +147,5 @@ jobs:
             **/dist
           key: package-dists
       - run: npm install -g npm@latest
+      - run: mv apps/igvbrowser/build.env.local apps/igvbrowser/.env.local
       - run: npx lerna run build-genome-browser
