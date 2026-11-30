@@ -4,9 +4,6 @@ const nextConfig: NextConfig = {
     compiler: { styledComponents: true },
     /* config options here */
     assetPrefix: "/igvbrowser-static",
-    eslint: {
-        ignoreDuringBuilds: true,
-    },
     // TEMP for accessing GenomicsDB services and static files; e.g., genome browser tracks
     async rewrites() {
         return [

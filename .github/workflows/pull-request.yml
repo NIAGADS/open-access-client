@@ -123,6 +123,7 @@ jobs:
           path: |
             **/dist
           key: package-dists
+      - run: mv apps/open-access-api-client/dev.build.env.local apps/open-access-api-client/.env.local
       - run: npx lerna run build-open-access-api-client
 
   build-igv-browser:
@@ -146,5 +147,5 @@ jobs:
           path: |
             **/dist
           key: package-dists
-      - run: mv apps/igvbrowser/build.env.local apps/igvbrowser/.env.local
+      - run: mv apps/igvbrowser/dev.build.env.local apps/igvbrowser/.env.local
       - run: npx lerna run build-genome-browser
