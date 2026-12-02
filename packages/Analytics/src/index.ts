@@ -1,12 +1,6 @@
-export type AnalyticsEventParams = Record<
-    string,
-    string | number | boolean | undefined
->;
+export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
 
-export function trackEvent(
-    eventName: string,
-    parameters: AnalyticsEventParams = {}
-): void {
+export function trackEvent(eventName: string, parameters: AnalyticsEventParams = {}): void {
     if (typeof window === "undefined") {
         return;
     }
