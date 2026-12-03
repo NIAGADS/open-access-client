@@ -49,10 +49,7 @@ const partners = [
 export const HomePageMission = () => {
     return (
         <div className={styles["home-page-mission"]}>
-            <section
-                className={styles["about-section"]}
-                aria-labelledby="niagads-about-heading"
-            >
+            <section className={styles["about-section"]} aria-labelledby="niagads-about-heading">
                 <div className="content-section-centered">
                     <div className={styles["mission-layout"]}>
                         <div className={styles["about-content"]}>
@@ -60,28 +57,18 @@ export const HomePageMission = () => {
                                 <span>Our Mission</span>
                             </div>
 
-                            <h2
-                                id="niagads-about-heading"
-                                className={styles["about-heading"]}
-                            >
+                            <h2 id="niagads-about-heading" className={styles["about-heading"]}>
                                 Preserving data. Enabling discovery.
                             </h2>
 
                             <p className="text-lg">
-                                Supported by the National Institute on Aging,
-                                NIAGADS works with researchers and research
-                                consortia to ensure that valuable genetic
-                                and genomic data are preserved, accessible,
-                                and reusable. By supporting long-term data
-                                stewardship and reuse, NIAGADS helps maximize
-                                the value of research investments and enable
-                                future discoveries.
+                                Supported by the National Institute on Aging, NIAGADS works with researchers and
+                                research consortia to ensure that valuable genetic and genomic data are preserved,
+                                accessible, and reusable. By supporting long-term data stewardship and reuse, NIAGADS
+                                helps maximize the value of research investments and enable future discoveries.
                             </p>
 
-                            <Link
-                                className={styles["about-link"]}
-                                href="/about"
-                            >
+                            <Link className={styles["about-link"]} href="/about">
                                 Learn more about NIAGADS
                                 <ArrowRight size={16} aria-hidden="true" />
                             </Link>

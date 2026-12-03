@@ -81,7 +81,6 @@
     min-width: 0;
 }
 
-
 /* Partners */
 
 .partners-section {
@@ -189,7 +188,7 @@
 /* Mobile */
 
 @media (max-width: 768px) {
-      .mission-layout {
+    .mission-layout {
         grid-template-columns: 1fr;
         gap: 2rem;
     }

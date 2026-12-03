@@ -24,8 +24,7 @@ export const HomePage = () => {
                     <>
                         Advancing Alzheimer&apos;s genetics
                         <br />
-                        and genomics research 
-                       
+                        and genomics research
                     </>
                 }
                 subtitle={`NIAGADS is a national resource for discovering, accessing, and sharing Alzheimer's disease and related dementias genetic and genomic data, tools, and research resources. `}
