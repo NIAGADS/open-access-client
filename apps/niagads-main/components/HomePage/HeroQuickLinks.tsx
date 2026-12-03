@@ -28,8 +28,8 @@ export const HeroQuickLinks = () => {
                 <span className={styles["hero-quick-link-title"]}>Submit Data</span>
                 <span className={styles["hero-quick-link-arrow"]}>→</span>
             </a>
-            {/* <a
-                href="https://adsp-data.niagads.org/"
+            <a
+                href="https://adseq.org/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles["hero-quick-link"]}
@@ -39,7 +39,7 @@ export const HeroQuickLinks = () => {
                 </span>
                 <span className={styles["hero-quick-link-title"]}>ADSP Data</span>
                 <span className={styles["hero-quick-link-arrow"]}>→</span>
-            </a> */}
+            </a>
         </div>
     );
 };
