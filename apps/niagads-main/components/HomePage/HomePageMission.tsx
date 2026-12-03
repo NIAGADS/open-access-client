@@ -1,7 +1,8 @@
 import Image from "next/image";
-
+import Link from "next/link";
 import { SubscribeCard } from "./SubscribeCard";
 import styles from "./home-page-mission.module.css";
+import { ArrowRight } from "lucide-react";
 
 const partners = [
     {
@@ -48,22 +49,43 @@ const partners = [
 export const HomePageMission = () => {
     return (
         <div className={styles["home-page-mission"]}>
-            <section className={styles["about-section"]} aria-labelledby="niagads-about-heading">
+            <section
+                className={styles["about-section"]}
+                aria-labelledby="niagads-about-heading"
+            >
                 <div className="content-section-centered">
-                    <div className={styles["about-content"]}>
-                        <div className={`${styles.eyebrow} text-sm font-bold`}>
-                            <span>About NIAGADS</span>
+                    <div className={styles["mission-layout"]}>
+                        <div className={styles["about-content"]}>
+                            <div className={`${styles.eyebrow} text-sm font-bold`}>
+                                <span>Our Mission</span>
+                            </div>
+
+                            <h2
+                                id="niagads-about-heading"
+                                className={styles["about-heading"]}
+                            >
+                                Preserving data. Enabling discovery.
+                            </h2>
+
+                            <p className="text-lg">
+                                Supported by the National Institute on Aging,
+                                NIAGADS works with researchers and research
+                                consortia to ensure that valuable genetic
+                                and genomic data are preserved, accessible,
+                                and reusable. By supporting long-term data
+                                stewardship and reuse, NIAGADS helps maximize
+                                the value of research investments and enable
+                                future discoveries.
+                            </p>
+
+                            <Link
+                                className={styles["about-link"]}
+                                href="/about"
+                            >
+                                Learn more about NIAGADS
+                                <ArrowRight size={16} aria-hidden="true" />
+                            </Link>
                         </div>
-
-                        <h2 id="niagads-about-heading" className={styles["about-heading"]}>
-                            Supporting Alzheimer&apos;s genetics and genomics research
-                        </h2>
-
-                        <p className="text-lg">
-                            NIAGADS advances Alzheimer&apos;s disease and related dementias research by preserving and
-                            sharing genomic and associated data. We connect researchers with data, resources, and tools
-                            to support discovery.
-                        </p>
 
                         <div className={styles["subscribe-card"]}>
                             <SubscribeCard />
