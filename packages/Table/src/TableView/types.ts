@@ -13,7 +13,9 @@ export type DataSourceConfig =
           type: "custom";
           /** A stable, unique SWR cache key for this request, including any parameters. */
           cacheKey: string;
-          load: (signal: AbortSignal) => Promise<TableData>;
+          /** Enable incremental row updates. Defaults to false. */
+          stream?: boolean;
+          load: (signal: AbortSignal, onRowsRecevied?: (rows: TableData) => void) => Promise<TableData>;
       };
 
 // Existing table options/columns are reused. The union prevents supplying both an

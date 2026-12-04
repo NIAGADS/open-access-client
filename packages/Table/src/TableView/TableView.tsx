@@ -47,7 +47,7 @@ export const TableViewContent = ({ config, state }: TableViewProps & { state: Ta
                 (rows.length > 0 ? (
                     <Table {...tableProps} data={rows} />
                 ) : (
-                    <Alert variant="info" message="No records found." />
+                    !loading && !error && <Alert variant="info" message="No records found." />
                 ))}
         </section>
     );
