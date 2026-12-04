@@ -4,6 +4,7 @@ import styles from "./footer.module.css";
 interface FooterLink {
     display: string;
     url: string;
+    external?: boolean;
 }
 
 interface FooterProps {
@@ -26,7 +27,13 @@ export const Footer = ({ siteName, links }: FooterProps) => {
                 <div className={styles["footer-right"]}>
                     <nav className={styles["footer-nav"]}>
                         {links.map((link, i) => (
-                            <a key={i} href={link.url} className={styles["footer-link"]}>
+                            <a
+                                key={i}
+                                href={link.url}
+                                target={link.external ? "_blank" : undefined}
+                                rel={link.external ? "noopener noreferrer" : undefined}
+                                className={styles["footer-link"]}
+                            >
                                 {link.display}
                             </a>
                         ))}
