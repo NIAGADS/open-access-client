@@ -51,8 +51,12 @@ export const MainLayoutContent = ({ children }: MainLayoutProps) => {
                 links={[
                     { display: "About", url: "/about" },
                     { display: "Contact", url: "/contact-us" },
-                    { display: "Privacy", url: "#" },
-                    { display: "Terms", url: "#" },
+                    { display: "Privacy", url: "/privacy-policy" },
+                    {
+                        display: "Terms",
+                        url: "https://niagads.scrollhelp.site/support/code-of-conduct",
+                        external: true,
+                    },
                 ]}
             />
             <BackToTop />
