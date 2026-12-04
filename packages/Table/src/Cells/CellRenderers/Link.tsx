@@ -1,6 +1,7 @@
-import React, { useId } from "react";
+import React, { useId, useState } from "react";
 import { _get, _isNull } from "@niagads/common";
 
+import { DEFAULT_VISIBLE_LIST_ITEMS } from "../../config";
 import { HelpIconWrapper } from "@niagads/ui";
 import { Text } from "./BasicText";
 import { TextRenderer } from "./types";
@@ -22,15 +23,29 @@ const _renderLink = (displayText: string, url: string, props: any) => {
 
 export const LinkList = <T,>({ props }: TextRenderer<T>) => {
     const id = useId();
+    const [isExpanded, setIsExpanded] = useState(false);
     const items = _get("items", props);
     if (items) {
-        const numItems = items.length - 1;
-        return items.map((iProps: any, index: number) => (
-            <div key={`item-${id}-${index}`}>
-                <Link key={`link-${id}-${index}`} props={iProps}></Link>
-                {index < numItems ? ` // ` : ""}
+        const remainingItemCount = items.length - DEFAULT_VISIBLE_LIST_ITEMS;
+        const visibleItems = isExpanded ? items : items.slice(0, DEFAULT_VISIBLE_LIST_ITEMS);
+        return (
+            <div className={styles["truncated-text"]}>
+                {visibleItems.map((iProps: any, index: number) => (
+                    <React.Fragment key={`item-${id}-${index}`}>
+                        <Link props={iProps} />
+                        {index < visibleItems.length - 1 ? " · " : ""}
+                    </React.Fragment>
+                ))}
+                {remainingItemCount > 0 && (
+                    <>
+                        {" "}
+                        <a className={`text-xs ${styles["more-toggle"]}`} onClick={() => setIsExpanded(!isExpanded)}>
+                            {isExpanded ? "Show Less" : `+${remainingItemCount} more`}
+                        </a>
+                    </>
+                )}
             </div>
-        ));
+        );
     }
     return <Text props={{ value: null }} />;
 };
