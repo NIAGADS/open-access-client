@@ -40,7 +40,7 @@ export const Link = <T,>({ props }: TextRenderer<T>) => {
     const value: string = _get("value", props);
 
     if (_isNull(url)) {
-        if (value.startsWith("http")) {
+        if (value && value.startsWith("http")) {
             url = value;
         } else {
             // render as text
