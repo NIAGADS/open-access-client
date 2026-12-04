@@ -20,7 +20,7 @@ const text = (node: TNode | string | null | undefined): string | null => {
 
 const content = (node: TNode | null | undefined) => text(node)?.replace(/\s+/g, " ").trim() || null;
 
-const parsePubMedArticle = (xml: TNode, grantsByPmid: Map<string, string | null>): Publication | null => {
+const parsePubMedArticle = (xml: TNode): Publication | null => {
     const citation = first(xml, "MedlineCitation");
     const pmid = content(first(citation, "PMID"));
     const article = first(citation, "Article");
@@ -59,6 +59,14 @@ const parsePubMedArticle = (xml: TNode, grantsByPmid: Map<string, string | null>
             keywords.push({ value: value, url: `${URLS.MESH}/${curie}`, displayText: `${value} [MeSH:${curie}]` });
     }
 
+    const grants: string[] = [];
+    for (const grant of elements(first(article, "GrantList"), "Grant") ?? []) {
+        const grantId = content(first(grant, "GrantID"));
+        if (!grantId) continue;
+        const agency = content(first(grant, "Agency"));
+        grants.push(agency ? `${grantId} [${agency}]` : grantId);
+    }
+
     const doi = content(ids?.find((id) => id.attributes.IdType?.toLowerCase() === "doi"));
     const pmcid = content(ids?.find((id) => id.attributes.IdType?.toLowerCase() === "pmc"));
 
@@ -72,15 +80,11 @@ const parsePubMedArticle = (xml: TNode, grantsByPmid: Map<string, string | null>
         year: Number(year),
         pmcid: (pmcid && { value: pmcid, url: `${URLS.PMC}/${pmcid}` }) || null,
         keywords: keywords.length > 0 ? keywords : null,
-        grants:
-            grantsByPmid
-                .get(pmid)
-                ?.split(";")
-                .map((grant) => grant.trim()) ?? null,
+        grants: grants.length > 0 ? grants : null,
     };
 };
 
-export function parsePubMedPublications(xml: string, grantsByPmid: Map<string, string | null>): Publication[] {
+export function parsePubMedPublications(xml: string): Publication[] {
     const document = parse(xml, {
         decodeEntities: true,
         keepWhitespace: true,
@@ -89,7 +93,7 @@ export function parsePubMedPublications(xml: string, grantsByPmid: Map<string, s
     });
     const publications: Publication[] = [];
     for (const article of filter(document, (node) => node.tagName === "PubmedArticle")) {
-        const row = parsePubMedArticle(article, grantsByPmid);
+        const row = parsePubMedArticle(article);
         if (row) publications.push(row);
     }
     return publications;
