@@ -67,9 +67,8 @@ const columns: TableColumn[] = [
     { id: "grants", header: "Grants", type: "text", disableColumnFilter: true },
 ];
 
-export const getPublicationsTableConfig = (id: string, title: string, url: string): TableViewConfig => ({
+export const getPublicationsTableConfig = (id: string, url: string): TableViewConfig => ({
     id,
-    title,
     columns,
     dataSource: { type: "endpoint", url },
     options: {
@@ -97,11 +96,7 @@ export const PublicationsTableView = ({ collections }: PublicationsTabsProps) =>
         tabs: collections.map((collection) => ({
             id: collection.id,
             label: collection.name,
-            table: getPublicationsTableConfig(
-                `niagads-publications-${collection.id}`,
-                collection.name,
-                collectionUrl(collection.id)
-            ),
+            table: getPublicationsTableConfig(`niagads-publications-${collection.id}`, collectionUrl(collection.id)),
         })),
     };
 
