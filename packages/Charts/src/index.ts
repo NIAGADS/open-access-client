@@ -44,7 +44,6 @@ import {
 import GeneticAssociationStackedBarChart from "./StackedBarChart/GeneticAssociationStackedBarChart";
 import StackedBarChart, { StackedBarChartDataRow } from "./StackedBarChart/StackedBarChart";
 
-
 export {
     Histogram,
     BubbleHeatmap,
