@@ -46,9 +46,6 @@ export const MainLayoutContent = ({ children }: MainLayoutProps) => {
             <div className="content-container">
                 <main className="main-content">{children}</main>
             </div>
-            <button type="button" onClick={() => showPreferences()}>
-                Cookie Settings
-            </button>
 
             <Footer
                 siteName="NIAGADS"
@@ -56,6 +53,7 @@ export const MainLayoutContent = ({ children }: MainLayoutProps) => {
                     { display: "About", url: "/about" },
                     { display: "Contact", url: "/contact-us" },
                     { display: "Privacy", url: "/privacy-policy" },
+                    { display: "Cookie Settings", onClick: () => showPreferences() },
                     {
                         display: "Terms",
                         url: "https://niagads.scrollhelp.site/support/code-of-conduct",

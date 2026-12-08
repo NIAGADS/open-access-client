@@ -1,11 +1,20 @@
 import React from "react";
 import styles from "./footer.module.css";
 
-interface FooterLink {
-    display: string;
-    url: string;
-    external?: boolean;
-}
+
+type FooterLink =
+    | {
+          display: string;
+          url: string;
+          external?: boolean;
+          onClick?: never;
+      }
+    | {
+          display: string;
+          onClick: () => void;
+          url?: never;
+          external?: never;
+      };
 
 interface FooterProps {
     siteName: string;
@@ -26,17 +35,28 @@ export const Footer = ({ siteName, links }: FooterProps) => {
                 </div>
                 <div className={styles["footer-right"]}>
                     <nav className={styles["footer-nav"]}>
-                        {links.map((link, i) => (
-                            <a
-                                key={i}
-                                href={link.url}
-                                target={link.external ? "_blank" : undefined}
-                                rel={link.external ? "noopener noreferrer" : undefined}
-                                className={styles["footer-link"]}
-                            >
-                                {link.display}
-                            </a>
-                        ))}
+                        {links.map((link, i) =>
+                            link.onClick ? (
+                                <button
+                                    key={i}
+                                    type="button"
+                                    onClick={link.onClick}
+                                    className={styles["footer-link"]}
+                                >
+                                    {link.display}
+                                </button>
+                            ) : (
+                                <a
+                                    key={i}
+                                    href={link.url}
+                                    target={link.external ? "_blank" : undefined}
+                                    rel={link.external ? "noopener noreferrer" : undefined}
+                                    className={styles["footer-link"]}
+                                >
+                                    {link.display}
+                                </a>
+                            )
+                        )}
                     </nav>
                 </div>
             </div>
