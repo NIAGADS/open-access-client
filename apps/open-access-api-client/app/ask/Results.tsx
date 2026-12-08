@@ -14,7 +14,7 @@ import ResultNotices from "./ResultNotices";
 import RetrievedData from "./RetrievedData";
 
 const EvidenceTable = dynamic(() => import("@niagads/table"), { ssr: false });
-const SourceBar = dynamic(() => import("@niagads/charts").then((m) => m.BarChart), { ssr: false });
+const SourceBar = dynamic(() => import("@niagads/charts").then((m) => m.StackedBarChart), { ssr: false });
 const RegionalManhattanPlot = dynamic(() => import("@niagads/charts").then((m) => m.RegionalManhattanPlot), {
     ssr: false,
 });
@@ -78,10 +78,14 @@ function PanelView({
                     <div className={styles.chart} aria-label={panel.title}>
                         {chartOpen && (
                             <SourceBar
-                                id={`${result.id}-bar-${panelIndex}`}
-                                keys={["count"]}
-                                data={summary.data}
-                                xAxisLabel={
+                                data={summary.data.map(d => {
+                                    return {
+                                        id: d.term,
+                                        label: d.term,
+                                        values: [{label: "count", value: d.count}]
+                                    }
+                                })}
+                                title={
                                     result.annotation === "associations" && result.content === "summary"
                                         ? "Associations"
                                         : "Loaded records"
