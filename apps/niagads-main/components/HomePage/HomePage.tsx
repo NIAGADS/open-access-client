@@ -22,15 +22,12 @@ export const HomePage = () => {
             <HeroSection
                 title={
                     <>
-                        National Institute on Aging
+                        Advancing Alzheimer&apos;s genetics
                         <br />
-                        Genetics of Alzheimer's Disease
-                        <br />
-                        Data Storage Site
+                        and genomics research
                     </>
                 }
-                subtitle={`Advancing Alzheimer’s and related dementias research through
-                    genomic data generation, sharing, resources, and discovery.`}
+                subtitle={`NIAGADS is a national resource for discovering, accessing, and sharing Alzheimer's disease and related dementias genetic and genomic data, tools, and research resources. `}
                 // search={<HeroSectionSearch />}
                 belowSearch={<HeroQuickLinks />}
                 scrollCue={<HeroScrollCue href="#ecosystem" label="Explore NIAGADS" />}
