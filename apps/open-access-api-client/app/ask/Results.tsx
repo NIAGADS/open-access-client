@@ -78,12 +78,12 @@ function PanelView({
                     <div className={styles.chart} aria-label={panel.title}>
                         {chartOpen && (
                             <SourceBar
-                                data={summary.data.map(d => {
+                                data={summary.data.map((d) => {
                                     return {
                                         id: d.term,
                                         label: d.term,
-                                        values: [{label: "count", value: d.count}]
-                                    }
+                                        values: [{ label: "count", value: d.count }],
+                                    };
                                 })}
                                 title={
                                     result.annotation === "associations" && result.content === "summary"
