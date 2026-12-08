@@ -18,6 +18,7 @@
         "build-fresh": "npm run clean-dist && npm run build"
     },
     "workspaces": [
+        "packages/Analytics",
         "packages/Common",
         "packages/Gosling",
         "packages/IGVBrowser",
