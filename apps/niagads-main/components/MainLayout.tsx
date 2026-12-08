@@ -8,6 +8,7 @@ import Link from "next/link";
 import React, { type ReactNode } from "react";
 import logo from "@public/niagads-logo.svg";
 import { usePathname } from "next/navigation";
+import { showPreferences } from "vanilla-cookieconsent";
 
 interface MainLayoutProps {
     children: ReactNode;
@@ -45,6 +46,9 @@ export const MainLayoutContent = ({ children }: MainLayoutProps) => {
             <div className="content-container">
                 <main className="main-content">{children}</main>
             </div>
+            <button type="button" onClick={() => showPreferences()}>
+                Cookie Settings
+            </button>
 
             <Footer
                 siteName="NIAGADS"

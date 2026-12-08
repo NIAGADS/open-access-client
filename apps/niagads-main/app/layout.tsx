@@ -4,6 +4,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { APP_METADATA } from "@/data/metadata";
 import { LoadingProvider } from "@/components/providers";
 import { MainLayout } from "@/components/MainLayout";
+import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
 import type React from "react";
 import logo from "@public/niagads-logo.svg";
 
@@ -24,7 +25,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <LoadingProvider>
                     <MainLayout>{children}</MainLayout>
                 </LoadingProvider>
-                {gtmId && <GoogleTagManager gtmId={gtmId} />}
+                {/* {gtmId && <GoogleTagManager gtmId={gtmId} />} */}
+                <CookieConsent />
+
             </body>
         </html>
     );
