@@ -10,8 +10,6 @@ on:
       - closed
 
 env:
-  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
   INSTANCE_ID: ${{ secrets.INSTANCE_ID }}
   AWS_REGION: ${{ vars.AWS_REGION }}
   ECR_REGISTRY: ${{ vars.ECR_REGISTRY }}
@@ -69,6 +67,9 @@ jobs:
       - name: Check out PR head
         uses: actions/checkout@v6
       - name: build image and push to ECR
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: ./scripts/build-docker.sh adsp staging
       - name: Pull and run image on staging server via SSM
         run: |
@@ -101,6 +102,9 @@ jobs:
       - name: Check out PR head
         uses: actions/checkout@v6
       - name: build image and push to ECR
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: ./scripts/build-docker.sh niagads-main staging
       - name: Pull and run image on staging server via SSM
         run: |
