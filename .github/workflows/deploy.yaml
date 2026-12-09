@@ -68,6 +68,10 @@ jobs:
         run: |
           set -euo pipefail
           params=$(jq -nc --arg app "$APP" --arg tag "$TAG" '{app:[$app], tag:[$tag]}')
+          # The command is defined in the SSM document OA-Client-Deploy, which is stored in AWS (not in this repo).
+          # Its only step runs, as root on chertan:  /opt/oa-deploy/deploy.sh '<app>' '<tag>'
+          # This call picks the document and fills in app and tag. SSM rejects any app not in the document's
+          # list and any tag not matching ^staging-v[0-9]{1,9}$, before anything reaches chertan.
           cmd_id=$(aws ssm send-command \
             --document-name "$SSM_DOCUMENT" \
             --instance-ids "$INSTANCE_ID" \
