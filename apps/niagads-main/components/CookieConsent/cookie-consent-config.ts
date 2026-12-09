@@ -35,14 +35,14 @@ export const runCookieConsent = () => {
                         title: "Cookie preferences",
                         description:
                             "We use Google Analytics to understand website traffic and how visitors use NIAGADS resources. You can opt out at any time.",
-                        acceptAllBtn: "Accept",
-                        acceptNecessaryBtn: "Opt out",
+                        acceptAllBtn: "Allow analytics",
+                        acceptNecessaryBtn: "Decline analytics",
                         showPreferencesBtn: "Preferences",
                     },
                     preferencesModal: {
                         title: "Cookie preferences",
-                        acceptAllBtn: "Accept all",
-                        acceptNecessaryBtn: "Opt out",
+                        acceptAllBtn: "Allow analytics",
+                        acceptNecessaryBtn: "Decline analytics",
                         savePreferencesBtn: "Save preferences",
                         closeIconLabel: "Close",
                         sections: [
