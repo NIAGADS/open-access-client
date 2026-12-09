@@ -3,8 +3,8 @@
 # Auth: GitHub OIDC -> IAM role oa-client-deploy-chertan, which trusts ONLY jobs running in the
 # `staging` environment (and that environment only accepts `main`). The role can do one
 # thing: send SSM document OA-Client-Deploy to chertan, which runs
-#   /opt/oa-deploy/deploy.sh <app> <env> <version>
-# as root, with both parameters allow-listed by the document. No shell is sent from here.
+#   /opt/oa-deploy/deploy.sh <app> <env> <version> <tag>
+# as root, with every parameter allow-listed by the document (this workflow leaves tag empty). No shell is sent from here.
 #
 # Phase 1: deploy.sh on chertan is a dry run (prints what it would do, changes nothing).
 # A caller using workflow_call must grant `permissions: id-token: write` to the calling job.
