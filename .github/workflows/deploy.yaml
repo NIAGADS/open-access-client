@@ -1,7 +1,7 @@
-# Deploys one app's pre-built image to the chertan beta box via AWS SSM.
+# Deploys one app's pre-built image to chertan via AWS SSM.
 #
 # Auth: GitHub OIDC -> IAM role oa-client-deploy-chertan, which trusts ONLY jobs running in the
-# `chertan-beta` environment (and that environment only accepts `main`). The role can do one
+# `staging` environment (and that environment only accepts `main`). The role can do one
 # thing: send SSM document OA-Client-Deploy to chertan, which runs
 #   /opt/oa-deploy/deploy.sh <app> <tag>
 # as root, with both parameters allow-listed by the document. No shell is sent from here.
@@ -9,7 +9,7 @@
 # Phase 1: deploy.sh on chertan is a dry run (prints what it would do, changes nothing).
 # A caller using workflow_call must grant `permissions: id-token: write` to the calling job.
 
-name: Deploy (chertan beta)
+name: Deploy (staging)
 
 on:
   workflow_dispatch: # manual deploy / rollback from the Actions tab
@@ -50,7 +50,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: chertan-beta
+    environment: staging
     timeout-minutes: 20
     steps:
       - name: Configure AWS credentials (OIDC)
