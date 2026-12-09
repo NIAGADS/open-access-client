@@ -3,7 +3,7 @@
 # Auth: GitHub OIDC -> IAM role oa-client-deploy-chertan, which trusts ONLY jobs running in the
 # `staging` environment (and that environment only accepts `main`). The role can do one
 # thing: send SSM document OA-Client-Deploy to chertan, which runs
-#   /opt/oa-deploy/deploy.sh <app> <tag>
+#   /opt/oa-deploy/deploy.sh <app> <env> <version>
 # as root, with both parameters allow-listed by the document. No shell is sent from here.
 #
 # Phase 1: deploy.sh on chertan is a dry run (prints what it would do, changes nothing).
@@ -18,8 +18,12 @@ on:
         description: App to deploy
         type: choice
         options: [niagads-main, genomicsdb, adsp, genome-browser]
-      tag:
-        description: Image tag in ECR repo <app>-staging, e.g. staging-v27
+      environment:
+        description: The environment to deploy to
+        type: choice
+        options: [staging, production]
+      version:
+        description: Image version to pull from ECR, e.g. v27
         type: string
         required: true
   workflow_call: # called by the build workflow after it pushes the image
@@ -27,7 +31,10 @@ on:
       app:
         type: string
         required: true
-      tag:
+      env:
+        type: string
+        required: true
+      version:
         type: string
         required: true
     secrets:
@@ -64,12 +71,15 @@ jobs:
         env:
           # inputs go through env, never inline ${{ }} in the script (injection)
           APP: ${{ inputs.app }}
-          TAG: ${{ inputs.tag }}
+          ENV: ${{ inputs.env }}
+          VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          params=$(jq -nc --arg app "$APP" --arg tag "$TAG" '{app:[$app], tag:[$tag]}')
+
+          params=$(jq -nc --arg app "$APP" --arg env "$ENV" --arg version "$VERSION" '{app:[$app], env:[$env], version:[$version]}')
+
           # The command is defined in the SSM document OA-Client-Deploy, which is stored in AWS (not in this repo).
-          # Its only step runs, as root on chertan:  /opt/oa-deploy/deploy.sh '<app>' '<tag>'
+          # Its only step runs, as root on chertan:  /opt/oa-deploy/deploy.sh '<app>' '<env>' '<version>'
           # This call picks the document and fills in app and tag. SSM rejects any app not in the document's
           # list and any tag not matching ^staging-v[0-9]{1,9}$, before anything reaches chertan.
           cmd_id=$(aws ssm send-command \
@@ -78,6 +88,7 @@ jobs:
             --parameters "$params" \
             --comment "gh run ${GITHUB_RUN_ID} ${GITHUB_SHA::7} ${APP}" \
             --query Command.CommandId --output text)
+
           echo "SSM command id: $cmd_id"
 
           status=Pending

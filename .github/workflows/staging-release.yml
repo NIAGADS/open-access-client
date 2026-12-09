@@ -76,7 +76,8 @@ jobs:
     uses: ./.github/workflows/deploy.yaml
     with:
       app: adsp
-      tag: staging-v${{ github.run_number }} # the tag build-docker.sh just pushed
+      env: staging
+      version: v${{ github.run_number }} # the tag version build-docker.sh just pushed
     secrets:
       INSTANCE_ID: ${{ secrets.INSTANCE_ID }}
 
@@ -98,6 +99,7 @@ jobs:
     uses: ./.github/workflows/deploy.yaml
     with:
       app: niagads-main
-      tag: staging-v${{ github.run_number }} # the tag build-docker.sh just pushed
+      env: staging
+      version: v${{ github.run_number }} # the tag version build-docker.sh just pushed
     secrets:
       INSTANCE_ID: ${{ secrets.INSTANCE_ID }}
