@@ -1,7 +1,6 @@
-
 import * as CookieConsent from "vanilla-cookieconsent";
 
-export const runCookieConsent = (onAnalyticsChange?: (enabled: boolean) => void) => {
+export const runCookieConsent = () => {
     return CookieConsent.run({
         mode: "opt-out",
 
@@ -10,13 +9,6 @@ export const runCookieConsent = (onAnalyticsChange?: (enabled: boolean) => void)
             domain: "",
             path: "/",
             expiresAfterDays: 182,
-        },
-        onConsent: () => {
-            onAnalyticsChange?.(CookieConsent.acceptedCategory("analytics"));
-        },
-
-        onChange: () => {
-            onAnalyticsChange?.(CookieConsent.acceptedCategory("analytics"));
         },
 
         categories: {
@@ -31,7 +23,6 @@ export const runCookieConsent = (onAnalyticsChange?: (enabled: boolean) => void)
                         { name: /^_ga/ },
                         { name: "_gid" },
                     ],
-                    reloadPage: true,
                 },
             },
         },

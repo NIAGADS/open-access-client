@@ -19,7 +19,6 @@ export const CookieConsent = () => {
         const updateAnalytics = (enabled: boolean) => {
             if (!active) return;
 
-            // Reload to stop an already-loaded GTM instance.
             if (!enabled && analyticsStarted.current) {
                 window.location.reload();
                 return;
@@ -32,14 +31,19 @@ export const CookieConsent = () => {
             setAnalyticsEnabled(enabled);
         };
 
-        void runCookieConsent(updateAnalytics).then(() => {
-            if (active) {
-                updateAnalytics(acceptedCategory("analytics"));
-            }
-        });
+        const handleConsentUpdate = () => {
+            updateAnalytics(acceptedCategory("analytics"));
+        };
+
+        window.addEventListener("cc:onConsent", handleConsentUpdate);
+        window.addEventListener("cc:onChange", handleConsentUpdate);
+
+        void runCookieConsent().then(handleConsentUpdate);
 
         return () => {
             active = false;
+            window.removeEventListener("cc:onConsent", handleConsentUpdate);
+            window.removeEventListener("cc:onChange", handleConsentUpdate);
         };
     }, []);
 
