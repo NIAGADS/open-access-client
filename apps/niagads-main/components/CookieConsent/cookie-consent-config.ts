@@ -19,10 +19,7 @@ export const runCookieConsent = () => {
             analytics: {
                 enabled: true,
                 autoClear: {
-                    cookies: [
-                        { name: /^_ga/ },
-                        { name: "_gid" },
-                    ],
+                    cookies: [{ name: /^_ga/ }, { name: "_gid" }],
                 },
             },
         },
@@ -48,14 +45,12 @@ export const runCookieConsent = () => {
                         sections: [
                             {
                                 title: "Necessary cookies",
-                                description:
-                                    "Essential for website functionality.",
+                                description: "Essential for website functionality.",
                                 linkedCategory: "necessary",
                             },
                             {
                                 title: "Analytics cookies",
-                                description:
-                                    "Help us understand website traffic and resource usage.",
+                                description: "Help us understand website traffic and resource usage.",
                                 linkedCategory: "analytics",
                             },
                         ],

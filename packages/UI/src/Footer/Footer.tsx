@@ -1,7 +1,6 @@
 import React from "react";
 import styles from "./footer.module.css";
 
-
 type FooterLink =
     | {
           display: string;
@@ -37,12 +36,7 @@ export const Footer = ({ siteName, links }: FooterProps) => {
                     <nav className={styles["footer-nav"]}>
                         {links.map((link, i) =>
                             link.onClick ? (
-                                <button
-                                    key={i}
-                                    type="button"
-                                    onClick={link.onClick}
-                                    className={styles["footer-link"]}
-                                >
+                                <button key={i} type="button" onClick={link.onClick} className={styles["footer-link"]}>
                                     {link.display}
                                 </button>
                             ) : (

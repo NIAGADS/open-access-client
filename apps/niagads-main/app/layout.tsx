@@ -16,7 +16,6 @@ export const viewport = {
 export const metadata = APP_METADATA;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-
     return (
         <html lang="en">
             <body>
@@ -24,7 +23,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     <MainLayout>{children}</MainLayout>
                 </LoadingProvider>
                 <CookieConsent />
-
             </body>
         </html>
     );
