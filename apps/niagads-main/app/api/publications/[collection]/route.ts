@@ -1,7 +1,7 @@
 import { URLS } from "@/data/url_ref";
 import { parsePubMedPublications } from "./pubmed";
 import { getCachePaths, readCachedResponse, writeCachedResponse, type CachePaths } from "../../cache";
-import { Publication } from "@/components/PublicationsTableView/PublicationsTableView";
+import type { Publication, PublicationStreamEvent } from "@/types/publications";
 
 const ZOTERO_PAGE_SIZE = 100;
 const PUBMED_BATCH_SIZE = 100;
@@ -159,8 +159,8 @@ export async function GET(_: Request, { params }: PublicationsRouteContext) {
             let collection: string | undefined;
             let paths: CachePaths | undefined;
 
-            const emit = (message: string) => {
-                if (!finished) controller.enqueue(encoder.encode(`${message}\n`));
+            const emit = (message: PublicationStreamEvent) => {
+                if (!finished) controller.enqueue(encoder.encode(`${JSON.stringify(message)}\n`));
             };
 
             try {
@@ -171,10 +171,10 @@ export async function GET(_: Request, { params }: PublicationsRouteContext) {
                 const cached = await readCachedResponse(paths, revision);
 
                 if (cached !== null) {
-                    emit(`{"event":"publications_batch","data":${cached}}`);
+                    emit({ event: "publications_batch", data: JSON.parse(cached) as Publication[] });
                 } else {
                     const publications = await loadCollection(collection, (batch) => {
-                        emit(JSON.stringify({ event: "publications_batch", data: batch }));
+                        emit({ event: "publications_batch", data: batch });
                     });
 
                     if ((await checkZoteroCollectionRevision(collection)) !== revision) {
@@ -184,21 +184,22 @@ export async function GET(_: Request, { params }: PublicationsRouteContext) {
                     await writeCachedResponse(paths, revision, JSON.stringify(publications));
                 }
 
-                emit('{"event":"publications_refresh_complete"}');
+                emit({ event: "publications_refresh_complete" });
             } catch (error) {
                 console.error("Unable to refresh publications:", { collection }, error);
 
                 const cached = paths ? await readCachedResponse(paths) : null;
 
                 if (cached !== null) {
-                    emit(`{"event":"publications_refresh_failed_using_cached_snapshot","data":${cached}}`);
+                    emit({
+                        event: "publications_refresh_failed_using_cached_snapshot",
+                        data: JSON.parse(cached) as Publication[],
+                    });
                 } else {
-                    emit(
-                        JSON.stringify({
-                            event: "publications_refresh_failed",
-                            message: "Unable to load publications.",
-                        })
-                    );
+                    emit({
+                        event: "publications_refresh_failed",
+                        message: "Unable to load publications.",
+                    });
                 }
             } finally {
                 if (!finished) {
