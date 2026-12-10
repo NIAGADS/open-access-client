@@ -51,7 +51,7 @@ export const TableViewContent = ({ config, state }: TableViewProps & { state: Ta
             )}
             {rows &&
                 (rows.length > 0 ? (
-                    <Table {...tableProps} data={rows} />
+                    <Table {...tableProps} data={rows} isLoading={loading} />
                 ) : (
                     !loading && !error && <Alert variant="info" message="No records found." />
                 ))}
