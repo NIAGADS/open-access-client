@@ -13,8 +13,8 @@ interface ZoteroItem {
     data?: { extra?: string };
 }
 
-interface ZoteroGrantsSummary {
-    grantsByPmid: Map<string, string | null>;
+interface ZoteroPage {
+    pmids: string[];
     total: number;
 }
 
@@ -76,8 +76,8 @@ const checkZoteroCollectionRevision = async (collection: string): Promise<string
     return `${PUBLICATIONS_CACHE_VERSION}:${version ?? ""}:${total}`;
 };
 
-const fetchZoteroPage = async (collection: string, start: number): Promise<ZoteroGrantsSummary> => {
-    const grantsByPmid = new Map<string, string | null>();
+const fetchZoteroPage = async (collection: string, start: number): Promise<ZoteroPage> => {
+    const pmids = new Set<string>();
     const url = zoteroItemsUrl(collection);
     url.searchParams.set("format", "json");
     url.searchParams.set("include", "data");
@@ -92,16 +92,15 @@ const fetchZoteroPage = async (collection: string, start: number): Promise<Zoter
     for (const item of page) {
         const note = item.data?.extra;
         const pmid = extractZoteroNote(note, "PMID")?.match(/\d+/)?.[0];
-        if (pmid) grantsByPmid.set(pmid, extractZoteroNote(note, "Grants"));
+        if (pmid) pmids.add(pmid);
     }
 
     const total = Number(response.headers.get("total-results"));
     if (!Number.isFinite(total)) throw new Error("Zotero did not return a valid collection count.");
-    return { grantsByPmid, total };
+    return { pmids: [...pmids], total };
 };
 
-const fetchPubMedPublications = async (grantsByPmid: Map<string, string | null>): Promise<Publication[]> => {
-    const pmids = [...grantsByPmid.keys()];
+const fetchPubMedPublications = async (pmids: string[]): Promise<Publication[]> => {
     const publications: Publication[] = [];
     for (let start = 0; start < pmids.length; start += PUBMED_BATCH_SIZE) {
         const url = new URL(URLS.PUBMED_EUTILS_EFETCH);
@@ -111,7 +110,7 @@ const fetchPubMedPublications = async (grantsByPmid: Map<string, string | null>)
         const response = await fetchWithRetry(url, { cache: "no-store" });
         if (!response.ok) throw new Error(`PubMed E-utilities request failed with status ${response.status}.`);
 
-        publications.push(...parsePubMedPublications(await response.text(), grantsByPmid));
+        publications.push(...parsePubMedPublications(await response.text()));
     }
     return publications;
 };
@@ -128,7 +127,7 @@ const loadCollection = async (collection: string): Promise<Publication[]> => {
         // Capture failures immediately so an early rejection is not unhandled
         // while subsequent Zotero pages are still being fetched.
         publicationRequests.push(
-            fetchPubMedPublications(page.grantsByPmid).catch((error) =>
+            fetchPubMedPublications(page.pmids).catch((error) =>
                 error instanceof Error ? error : new Error(String(error))
             )
         );

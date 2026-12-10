@@ -29,9 +29,11 @@ export const TableViewContent = ({ config, state }: TableViewProps & { state: Ta
     return (
         <section className={styles.view} aria-labelledby={titleId} aria-busy={loading}>
             <header className={styles.header}>
-                <h2 id={titleId} className={styles.title}>
-                    {title}
-                </h2>
+                {title && (
+                    <h2 id={titleId} className={styles.title}>
+                        {title}
+                    </h2>
+                )}
                 {description && <p className={styles.description}>{description}</p>}
             </header>
             {loading && <LoadingSpinner message="Loading table…" size="sm" />}
