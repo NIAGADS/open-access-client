@@ -100,7 +100,10 @@ const fetchZoteroPage = async (collection: string, start: number): Promise<Zoter
     return { pmids: [...pmids], total };
 };
 
-const fetchPubMedPublications = async (pmids: string[]): Promise<Publication[]> => {
+const fetchPubMedPublications = async (
+    pmids: string[],
+    onBatchReceived: (publications: Publication[]) => void
+): Promise<Publication[]> => {
     const publications: Publication[] = [];
     for (let start = 0; start < pmids.length; start += PUBMED_BATCH_SIZE) {
         const url = new URL(URLS.PUBMED_EUTILS_EFETCH);
@@ -110,12 +113,17 @@ const fetchPubMedPublications = async (pmids: string[]): Promise<Publication[]> 
         const response = await fetchWithRetry(url, { cache: "no-store" });
         if (!response.ok) throw new Error(`PubMed E-utilities request failed with status ${response.status}.`);
 
-        publications.push(...parsePubMedPublications(await response.text()));
+        const batch = parsePubMedPublications(await response.text());
+        publications.push(...batch);
+        onBatchReceived(batch);
     }
     return publications;
 };
 
-const loadCollection = async (collection: string): Promise<Publication[]> => {
+const loadCollection = async (
+    collection: string,
+    onBatchReceived: (publications: Publication[]) => void
+): Promise<Publication[]> => {
     const publicationRequests: Promise<Publication[] | Error>[] = [];
     let start = 0;
     let total = 0;
@@ -127,7 +135,7 @@ const loadCollection = async (collection: string): Promise<Publication[]> => {
         // Capture failures immediately so an early rejection is not unhandled
         // while subsequent Zotero pages are still being fetched.
         publicationRequests.push(
-            fetchPubMedPublications(page.pmids).catch((error) =>
+            fetchPubMedPublications(page.pmids, onBatchReceived).catch((error) =>
                 error instanceof Error ? error : new Error(String(error))
             )
         );
@@ -143,36 +151,71 @@ const loadCollection = async (collection: string): Promise<Publication[]> => {
 };
 
 export async function GET(_: Request, { params }: PublicationsRouteContext) {
-    let paths: CachePaths | undefined;
-    const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
-    try {
-        const { collection } = await params;
-        paths = getCachePaths("publications", collection);
+    const encoder = new TextEncoder();
+    let finished = false;
 
-        const revision = await checkZoteroCollectionRevision(collection);
+    const stream = new ReadableStream<Uint8Array>({
+        async start(controller) {
+            let collection: string | undefined;
+            let paths: CachePaths | undefined;
 
-        const cached = await readCachedResponse(paths, revision);
-        if (cached !== null) return new Response(cached, { headers });
+            const emit = (message: string) => {
+                if (!finished) controller.enqueue(encoder.encode(`${message}\n`));
+            };
 
-        const publications = await loadCollection(collection);
-        if ((await checkZoteroCollectionRevision(collection)) !== revision) {
-            throw new Error("The Zotero collection changed while loading publications.");
-        }
+            try {
+                ({ collection } = await params);
+                paths = getCachePaths("publications", collection);
 
-        const data = JSON.stringify(publications);
+                const revision = await checkZoteroCollectionRevision(collection);
+                const cached = await readCachedResponse(paths, revision);
 
-        await writeCachedResponse(paths, revision, data);
+                if (cached !== null) {
+                    emit(`{"event":"publications_batch","data":${cached}}`);
+                } else {
+                    const publications = await loadCollection(collection, (batch) => {
+                        emit(JSON.stringify({ event: "publications_batch", data: batch }));
+                    });
 
-        return new Response(data, { headers });
-    } catch (error) {
-        console.error("Unable to refresh publications:", error);
+                    if ((await checkZoteroCollectionRevision(collection)) !== revision) {
+                        throw new Error("The Zotero collection changed while loading publications.");
+                    }
 
-        const cached = paths ? await readCachedResponse(paths) : null;
+                    await writeCachedResponse(paths, revision, JSON.stringify(publications));
+                }
 
-        if (cached !== null) return new Response(cached, { headers });
+                emit('{"event":"publications_refresh_complete"}');
+            } catch (error) {
+                console.error("Unable to refresh publications:", { collection }, error);
 
-        const message = error instanceof Error ? error.message : "Unable to load this collection.";
+                const cached = paths ? await readCachedResponse(paths) : null;
 
-        return Response.json({ error: message }, { status: 502 });
-    }
+                if (cached !== null) {
+                    emit(`{"event":"publications_refresh_failed_using_cached_snapshot","data":${cached}}`);
+                } else {
+                    emit(
+                        JSON.stringify({
+                            event: "publications_refresh_failed",
+                            message: "Unable to load publications.",
+                        })
+                    );
+                }
+            } finally {
+                if (!finished) {
+                    finished = true;
+                    controller.close();
+                }
+            }
+        },
+        cancel() {
+            finished = true;
+        },
+    });
+
+    return new Response(stream, {
+        headers: {
+            "Content-Type": "application/x-ndjson",
+            "Cache-Control": "no-store",
+        },
+    });
 }
