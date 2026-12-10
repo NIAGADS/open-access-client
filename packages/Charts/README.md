@@ -10,7 +10,7 @@ npm install @niagads/charts
 
 ## Live Examples
 
-To view live examples of all chart components, please visit our Storybook application: <https://niagads.github.io/niagads-viz-monorepo/>
+To view live examples of all chart components, please visit our Storybook application: <https://niagads.github.io/open-access-client/>
 
 ## BubbleHeatmap
 
