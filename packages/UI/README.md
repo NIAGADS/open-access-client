@@ -41,9 +41,9 @@ A Storybook with example component usage can be built from the Monorepo source o
 
 ### Proof of Concept or currently Under Revision
 
-see [Components in Queue](https://github.com/NIAGADS/open-access-client/issues/23) for specific issues related to these UI Elements
+see [Components in Queue](https://github.com/NIAGADS/niagads-viz-monorepo/issues/23) for specific issues related to these UI Elements
 
-- Navigation - see _TODOs_ in issue [#63](https://github.com/NIAGADS/open-access-client/issues/63)
+- Navigation - see _TODOs_ in issue [#63](https://github.com/NIAGADS/niagads-viz-monorepo/issues/63)
 - Dropdown
 - Skeleton
 - Slider
@@ -51,4 +51,4 @@ see [Components in Queue](https://github.com/NIAGADS/open-access-client/issues/2
 
 ### Planned
 
-see [Components in Queue](https://github.com/NIAGADS/open-access-client/issues/23)
+see [Components in Queue](https://github.com/NIAGADS/niagads-viz-monorepo/issues/23)

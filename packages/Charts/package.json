@@ -4,9 +4,9 @@
     "description": "NIAGADS Common Charting React Component Library",
     "repository": {
         "type": "git",
-        "url": "https://github.com/NIAGADS/open-access-client.git"
+        "url": "https://github.com/NIAGADS/niagads-viz-monorepo.git"
     },
-    "homepage": "https://github.com/NIAGADS/open-access-client/tree/main/packages/UI",
+    "homepage": "https://github.com/NIAGADS/niagads-viz-monorepo/tree/main/packages/UI",
     "license": "GPL-3.0-only",
     "scripts": {
         "build": "rollup -c"

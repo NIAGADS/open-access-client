@@ -25,8 +25,8 @@ If you have questions, encounter issues, or would like to request new features, 
 ### 1. Checkout the IGV Browser Code
 
 ```bash
-git clone --filter=blob:none --sparse https://github.com/NIAGADS/open-access-client.git
-cd open-access-client
+git clone --filter=blob:none --sparse https://github.com/NIAGADS/niagads-viz-monorepo.git
+cd niagads-viz-monorepo
 git sparse-checkout set apps/igvbrowser
 ```
 

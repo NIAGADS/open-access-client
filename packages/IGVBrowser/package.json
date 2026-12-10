@@ -4,7 +4,7 @@
     "description": "NIAGADS IGV Browser Component",
     "repository": {
         "type": "git",
-        "url": "https://github.com/NIAGADS/open-access-client.git"
+        "url": "https://github.com/NIAGADS/niagads-viz-monorepo.git"
     },
     "license": "GPL-3.0-only",
     "scripts": {
