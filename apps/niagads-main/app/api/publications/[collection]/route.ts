@@ -100,10 +100,7 @@ const fetchZoteroPage = async (collection: string, start: number): Promise<Zoter
     return { pmids: [...pmids], total };
 };
 
-const fetchPubMedPublications = async (
-    pmids: string[],
-    onBatchReceived: (publications: Publication[]) => void
-): Promise<Publication[]> => {
+const fetchPubMedPublications = async (pmids: string[]): Promise<Publication[]> => {
     const publications: Publication[] = [];
     for (let start = 0; start < pmids.length; start += PUBMED_BATCH_SIZE) {
         const url = new URL(URLS.PUBMED_EUTILS_EFETCH);
@@ -113,17 +110,12 @@ const fetchPubMedPublications = async (
         const response = await fetchWithRetry(url, { cache: "no-store" });
         if (!response.ok) throw new Error(`PubMed E-utilities request failed with status ${response.status}.`);
 
-        const batch = parsePubMedPublications(await response.text());
-        publications.push(...batch);
-        onBatchReceived(batch);
+        publications.push(...parsePubMedPublications(await response.text()));
     }
     return publications;
 };
 
-const loadCollection = async (
-    collection: string,
-    onBatchReceived: (publications: Publication[]) => void
-): Promise<Publication[]> => {
+const loadCollection = async (collection: string): Promise<Publication[]> => {
     const publicationRequests: Promise<Publication[] | Error>[] = [];
     let start = 0;
     let total = 0;
@@ -135,7 +127,7 @@ const loadCollection = async (
         // Capture failures immediately so an early rejection is not unhandled
         // while subsequent Zotero pages are still being fetched.
         publicationRequests.push(
-            fetchPubMedPublications(page.pmids, onBatchReceived).catch((error) =>
+            fetchPubMedPublications(page.pmids).catch((error) =>
                 error instanceof Error ? error : new Error(String(error))
             )
         );
@@ -151,71 +143,36 @@ const loadCollection = async (
 };
 
 export async function GET(_: Request, { params }: PublicationsRouteContext) {
-    const encoder = new TextEncoder();
-    let finished = false;
+    let paths: CachePaths | undefined;
+    const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+    try {
+        const { collection } = await params;
+        paths = getCachePaths("publications", collection);
 
-    const stream = new ReadableStream<Uint8Array>({
-        async start(controller) {
-            let collection: string | undefined;
-            let paths: CachePaths | undefined;
+        const revision = await checkZoteroCollectionRevision(collection);
 
-            const emit = (message: string) => {
-                if (!finished) controller.enqueue(encoder.encode(`${message}\n`));
-            };
+        const cached = await readCachedResponse(paths, revision);
+        if (cached !== null) return new Response(cached, { headers });
 
-            try {
-                ({ collection } = await params);
-                paths = getCachePaths("publications", collection);
+        const publications = await loadCollection(collection);
+        if ((await checkZoteroCollectionRevision(collection)) !== revision) {
+            throw new Error("The Zotero collection changed while loading publications.");
+        }
 
-                const revision = await checkZoteroCollectionRevision(collection);
-                const cached = await readCachedResponse(paths, revision);
+        const data = JSON.stringify(publications);
 
-                if (cached !== null) {
-                    emit(`{"event":"publications_batch","data":${cached}}`);
-                } else {
-                    const publications = await loadCollection(collection, (batch) => {
-                        emit(JSON.stringify({ event: "publications_batch", data: batch }));
-                    });
+        await writeCachedResponse(paths, revision, data);
 
-                    if ((await checkZoteroCollectionRevision(collection)) !== revision) {
-                        throw new Error("The Zotero collection changed while loading publications.");
-                    }
+        return new Response(data, { headers });
+    } catch (error) {
+        console.error("Unable to refresh publications:", error);
 
-                    await writeCachedResponse(paths, revision, JSON.stringify(publications));
-                }
+        const cached = paths ? await readCachedResponse(paths) : null;
 
-                emit('{"event":"publications_refresh_complete"}');
-            } catch (error) {
-                console.error("Unable to refresh publications:", { collection }, error);
+        if (cached !== null) return new Response(cached, { headers });
 
-                const cached = paths ? await readCachedResponse(paths) : null;
+        const message = error instanceof Error ? error.message : "Unable to load this collection.";
 
-                if (cached !== null) {
-                    emit(`{"event":"publications_refresh_failed_using_cached_snapshot","data":${cached}}`);
-                } else {
-                    emit(
-                        JSON.stringify({
-                            event: "publications_refresh_failed",
-                            message: "Unable to load publications.",
-                        })
-                    );
-                }
-            } finally {
-                if (!finished) {
-                    finished = true;
-                    controller.close();
-                }
-            }
-        },
-        cancel() {
-            finished = true;
-        },
-    });
-
-    return new Response(stream, {
-        headers: {
-            "Content-Type": "application/x-ndjson",
-            "Cache-Control": "no-store",
-        },
-    });
+        return Response.json({ error: message }, { status: 502 });
+    }
 }
