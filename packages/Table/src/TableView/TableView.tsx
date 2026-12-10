@@ -36,7 +36,13 @@ export const TableViewContent = ({ config, state }: TableViewProps & { state: Ta
                 )}
                 {description && <p className={styles.description}>{description}</p>}
             </header>
-            {loading && <LoadingSpinner message="Loading table…" size="sm" />}
+            {loading && (
+                <LoadingSpinner
+                    message="Loading table…"
+                    size="sm"
+                    layout={dataSource?.type === "custom" && dataSource.stream ? "inline" : "stacked"}
+                />
+            )}
             {error && (
                 <div className={styles.feedback}>
                     <p role="alert">{error instanceof Error ? error.message : "Unable to load this table."}</p>
@@ -45,7 +51,7 @@ export const TableViewContent = ({ config, state }: TableViewProps & { state: Ta
             )}
             {rows &&
                 (rows.length > 0 ? (
-                    <Table {...tableProps} data={rows} />
+                    <Table {...tableProps} data={rows} isLoading={loading} />
                 ) : (
                     !loading && !error && <Alert variant="info" message="No records found." />
                 ))}

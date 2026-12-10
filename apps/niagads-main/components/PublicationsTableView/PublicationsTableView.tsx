@@ -2,27 +2,8 @@
 
 import { TabbedTableView, type TabbedTableConfig } from "@niagads/table";
 import { TableColumn, type TableViewConfig } from "@niagads/table";
+import { loadPublications } from "./loadPublications";
 import styles from "./publications-table.module.css";
-
-export interface LinkEntry {
-    value?: string;
-    url: string;
-    displayText?: string;
-}
-
-export interface Publication {
-    title: string;
-    authors: string[];
-    journal: string;
-    year: number;
-    publicationType: string;
-    pmid: LinkEntry;
-    doi: LinkEntry | null;
-    pmcid: LinkEntry | null;
-    keywords: LinkEntry[] | null;
-    grants: string[] | null;
-    // is_niagads: boolean;
-}
 
 const columns: TableColumn[] = [
     { id: "pmid", header: "PubMed ID", type: "link", disableColumnFilter: true },
@@ -70,7 +51,12 @@ const columns: TableColumn[] = [
 export const getPublicationsTableConfig = (id: string, url: string): TableViewConfig => ({
     id,
     columns,
-    dataSource: { type: "endpoint", url },
+    dataSource: {
+        type: "custom",
+        cacheKey: url,
+        stream: true,
+        load: (signal, onRowsReceived) => loadPublications(url, signal, onRowsReceived),
+    },
     options: {
         enableColumnFilters: true,
         enableExport: true,

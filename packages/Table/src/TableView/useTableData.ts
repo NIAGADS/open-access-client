@@ -103,7 +103,7 @@ export function useTableData(config: TableViewConfig, enabled = true) {
     );
     const subscription = useSWRSubscription<StreamState, Error>(
         source && enabled && streaming ? sourceKey(source) : null,
-        (_, options) => subscribeRows(source!, options)
+        (_: unknown, options: SWRSubscriptionOptions<StreamState, Error>) => subscribeRows(source!, options)
     );
     if (streaming) {
         return {

@@ -15,6 +15,7 @@ interface ColumnFilterControlsProps {
     onRemoveAll: () => void;
     onRemoveFilter: (filter: ColumnFilter) => void;
     filterGroupOrder?: string[];
+    isLoading?: boolean;
 }
 
 export const ColumnFilterControls = ({
@@ -24,6 +25,7 @@ export const ColumnFilterControls = ({
     onRemoveAll,
     onRemoveFilter,
     filterGroupOrder,
+    isLoading = false,
 }: ColumnFilterControlsProps) => {
     const [showAtAGlanceFilters, setShowAtAGlanceFilters] = useState(true);
     const [showAdditionalFilters, setShowAdditionalFilters] = useState(false);
@@ -64,7 +66,7 @@ export const ColumnFilterControls = ({
         );
 
         return columns;
-    }, [filterableColumns]);
+    }, [filterableColumns, isLoading]);
 
     const columnFilterGroups = useMemo(
         () =>
@@ -87,116 +89,133 @@ export const ColumnFilterControls = ({
     const hasAdditionalFilters = additionalFilterColumns.length > 0;
 
     return (
-        <div className={styles["filter-controls-container"]}>
-            <FilterChipBar
-                label={`Active Filters (${activeFilters.length})`}
-                actions={
-                    activeFilters.length > 0 ? (
-                        <Button color="default" onClick={onRemoveAll}>
-                            <InlineIcon icon={<TrashIcon size={16} />}>Clear all</InlineIcon>
-                        </Button>
-                    ) : undefined
-                }
-            >
-                {activeFilters.length > 0 ? (
-                    activeFilters.map((filter) => {
-                        const col = filterableColumns.find((x) => x.id === filter.id);
-                        let value: any =
-                            col!.columnDef?.meta?.type === "pvalue"
-                                ? `≤ ${fromNegLog10(filter.value as number)}`
-                                : filter.value;
-                        if (typeof value === "object") {
-                            value = value.values;
-                        } else {
-                            value = `${value}`;
-                        }
+        <div className={styles["filter-controls-container"]} aria-busy={isLoading}>
+            {isLoading && (
+                <div className={styles["loading-overlay"]} role="status">
+                    Filters available when loading completes.
+                </div>
+            )}
+            <div inert={isLoading} className={isLoading ? styles["loading-content"] : undefined}>
+                <FilterChipBar
+                    label={`Active Filters (${activeFilters.length})`}
+                    actions={
+                        activeFilters.length > 0 ? (
+                            <Button color="default" onClick={onRemoveAll}>
+                                <InlineIcon icon={<TrashIcon size={16} />}>Clear all</InlineIcon>
+                            </Button>
+                        ) : undefined
+                    }
+                >
+                    {activeFilters.length > 0 ? (
+                        activeFilters.map((filter) => {
+                            const col = filterableColumns.find((x) => x.id === filter.id);
+                            let value: any =
+                                col!.columnDef?.meta?.type === "pvalue"
+                                    ? `≤ ${fromNegLog10(filter.value as number)}`
+                                    : filter.value;
+                            if (typeof value === "object") {
+                                value = value.values;
+                            } else {
+                                value = `${value}`;
+                            }
 
-                        return (
-                            <FilterChip
-                                key={`filter-chip-${filter.id}`}
-                                label={col!.columnDef.header as string}
-                                value={value}
-                                onRemove={() => onRemoveFilter(filter)}
+                            return (
+                                <FilterChip
+                                    key={`filter-chip-${filter.id}`}
+                                    label={col!.columnDef.header as string}
+                                    value={value}
+                                    onRemove={() => onRemoveFilter(filter)}
+                                />
+                            );
+                        })
+                    ) : (
+                        <FilterChip label="None" disabled />
+                    )}
+                </FilterChipBar>
+
+                {(hasVisualFilters || topicFilterColumn) && (
+                    <section className={styles["glance-section"]}>
+                        <header className={styles["section-header"]}>
+                            <span>At a Glance</span>
+
+                            <SectionToggleButton
+                                isExpanded={showAtAGlanceFilters}
+                                expandedLabel="Collapse At a Glance filters"
+                                collapsedLabel="Expand At a Glance filters"
+                                onClick={() => setShowAtAGlanceFilters((value) => !value)}
                             />
-                        );
-                    })
-                ) : (
-                    <FilterChip label="None" disabled />
+                        </header>
+                        {showAtAGlanceFilters && (
+                            <>
+                                {hasVisualFilters && (
+                                    <div className={styles["visual-filter-grid"]}>
+                                        {visualFilterColumns.map((column) => (
+                                            <div
+                                                className={styles["visual-filter-panel"]}
+                                                key={`visual-filter-panel-${column.id}`}
+                                            >
+                                                <FilterComponent
+                                                    key={`visual-filter-${column.id}`}
+                                                    column={column}
+                                                    isLoading={isLoading}
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                                {topicFilterColumn && (
+                                    <div className={styles["topic-filter-panel"]}>
+                                        <FilterComponent
+                                            key={`topic-filter`}
+                                            column={topicFilterColumn}
+                                            isLoading={isLoading}
+                                        />
+                                    </div>
+                                )}
+                            </>
+                        )}
+                    </section>
                 )}
-            </FilterChipBar>
 
-            {(hasVisualFilters || topicFilterColumn) && (
-                <section className={styles["glance-section"]}>
-                    <header className={styles["section-header"]}>
-                        <span>At a Glance</span>
+                {hasAdditionalFilters && (
+                    <section className={styles["additional-filters-section"]}>
+                        <header className={styles["section-header"]}>
+                            <span>Additional Filters</span>
 
-                        <SectionToggleButton
-                            isExpanded={showAtAGlanceFilters}
-                            expandedLabel="Collapse At a Glance filters"
-                            collapsedLabel="Expand At a Glance filters"
-                            onClick={() => setShowAtAGlanceFilters((value) => !value)}
-                        />
-                    </header>
-                    {showAtAGlanceFilters && (
-                        <>
-                            {hasVisualFilters && (
-                                <div className={styles["visual-filter-grid"]}>
-                                    {visualFilterColumns.map((column) => (
-                                        <div
-                                            className={styles["visual-filter-panel"]}
-                                            key={`visual-filter-panel-${column.id}`}
-                                        >
-                                            <FilterComponent key={`visual-filter-${column.id}`} column={column} />
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                            {topicFilterColumn && (
-                                <div className={styles["topic-filter-panel"]}>
-                                    <FilterComponent key={`topic-filter`} column={topicFilterColumn} />
-                                </div>
-                            )}
-                        </>
-                    )}
-                </section>
-            )}
+                            <SectionToggleButton
+                                isExpanded={showAdditionalFilters}
+                                expandedLabel="Collapse additional filters"
+                                collapsedLabel="Expand additional filters"
+                                onClick={() => setShowAdditionalFilters((value) => !value)}
+                            />
+                        </header>
 
-            {hasAdditionalFilters && (
-                <section className={styles["additional-filters-section"]}>
-                    <header className={styles["section-header"]}>
-                        <span>Additional Filters</span>
-
-                        <SectionToggleButton
-                            isExpanded={showAdditionalFilters}
-                            expandedLabel="Collapse additional filters"
-                            collapsedLabel="Expand additional filters"
-                            onClick={() => setShowAdditionalFilters((value) => !value)}
-                        />
-                    </header>
-
-                    {showAdditionalFilters && (
-                        <div className={styles["additional-filter-grid"]}>
-                            {filterGroupOrder
-                                ? filterGroupOrder.map((groupName) => (
-                                      <FilterGroup
-                                          key={groupName}
-                                          title={groupName}
-                                          className={styles["additional-filter-panel"]}
-                                          columns={columnFilterGroups[groupName]}
-                                      />
-                                  ))
-                                : Object.keys(columnFilterGroups).map((groupName) => (
-                                      <FilterGroup
-                                          key={groupName}
-                                          title={groupName}
-                                          className={styles["additional-filter-panel"]}
-                                          columns={columnFilterGroups[groupName]}
-                                      />
-                                  ))}
-                        </div>
-                    )}
-                </section>
-            )}
+                        {showAdditionalFilters && (
+                            <div className={styles["additional-filter-grid"]}>
+                                {filterGroupOrder
+                                    ? filterGroupOrder.map((groupName) => (
+                                          <FilterGroup
+                                              key={groupName}
+                                              title={groupName}
+                                              className={styles["additional-filter-panel"]}
+                                              columns={columnFilterGroups[groupName]}
+                                              isLoading={isLoading}
+                                          />
+                                      ))
+                                    : Object.keys(columnFilterGroups).map((groupName) => (
+                                          <FilterGroup
+                                              key={groupName}
+                                              title={groupName}
+                                              className={styles["additional-filter-panel"]}
+                                              columns={columnFilterGroups[groupName]}
+                                              isLoading={isLoading}
+                                          />
+                                      ))}
+                            </div>
+                        )}
+                    </section>
+                )}
+            </div>
         </div>
     );
 };
@@ -224,15 +243,20 @@ const SectionToggleButton = ({ isExpanded, expandedLabel, collapsedLabel, onClic
 interface FilterGroupProps extends StylingProps {
     title: string;
     columns: Column<any, unknown>[];
+    isLoading?: boolean;
 }
 
-const FilterGroup = ({ title, columns, className, style }: FilterGroupProps) => {
+const FilterGroup = ({ title, columns, className, style, isLoading = false }: FilterGroupProps) => {
     const renderedFilters = useMemo(
         () =>
             columns.map((column) => (
-                <FilterComponent key={`${column.columnDef.meta?.filterType}-filter-${column.id}`} column={column} />
+                <FilterComponent
+                    key={`${column.columnDef.meta?.filterType}-filter-${column.id}`}
+                    column={column}
+                    isLoading={isLoading}
+                />
             )),
-        [columns]
+        [columns, isLoading]
     );
 
     const hasFilters = renderedFilters.length > 0;
