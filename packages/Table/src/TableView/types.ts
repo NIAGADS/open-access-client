@@ -19,7 +19,7 @@ export type DataSourceConfig =
 // Existing table options/columns are reused. The union prevents supplying both an
 // already available row array and a remote source with competing ownership of the data.
 export type TableViewConfig = Omit<TableProps, "data"> & {
-    title: string;
+    title?: string;
     description?: string;
 } & ({ data: TableData; dataSource?: never } | { data?: never; dataSource: DataSourceConfig });
 

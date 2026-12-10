@@ -2,7 +2,7 @@
     "name": "@niagads/gosling",
     "repository": {
         "type": "git",
-        "url": "https://github.com/NIAGADS/niagads-viz-monorepo.git"
+        "url": "https://github.com/NIAGADS/open-access-client.git"
     },
     "devDependencies": {
         "react": "^18.2.0",
