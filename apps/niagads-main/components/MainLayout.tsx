@@ -22,7 +22,7 @@ const navigationLinks = [
     //     text: "Cite and Acknowledge",
     //     url: "https://niagads.scrollhelp.site/support/acknowledging-and-citing-niagads-and-datasets",
     // },
-    { text: "Help", url: "https://niagads.scrollhelp.site/support" },
+    { text: "Help", url: "https://niagads.scrollhelp.site/support", external: true },
     { text: "Contact", url: "/contact-us" },
 ];
 
