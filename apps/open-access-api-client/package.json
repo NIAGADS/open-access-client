@@ -7,7 +7,6 @@
         "build-open-access-api-client": "next build",
         "start-open-access-api-client": "next start",
         "build-app": "next build",
-        "start-app": "next start",
         "start-dev-app": "next dev",
         "lint": "eslint .",
         "typecheck": "tsc --noEmit"

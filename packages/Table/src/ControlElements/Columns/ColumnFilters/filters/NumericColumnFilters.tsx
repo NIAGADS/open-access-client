@@ -19,7 +19,7 @@ const _generateDataRange = (values: number[]) =>
           }
         : undefined;
 
-export const PValueFilter = ({ column }: FilterColumn) => {
+export const PValueFilter = ({ column, isLoading = false }: FilterColumn) => {
     const naValue = column.columnDef.meta?.naValue || DEFAULT_NA_VALUE;
     const title = column.columnDef.header!.toString();
 
@@ -29,7 +29,14 @@ export const PValueFilter = ({ column }: FilterColumn) => {
             values,
             range: _generateDataRange(values),
         };
-    }, [column, naValue]);
+    }, [column, naValue, isLoading]);
+
+    const handleRangeFilter = useCallback(
+        (range: Range) => {
+            column.setFilterValue(range.min);
+        },
+        [column]
+    );
 
     if (!referenceData.range) {
         return <NoValidValueAlert columnName={title} />;
@@ -40,13 +47,6 @@ export const PValueFilter = ({ column }: FilterColumn) => {
     if (filterValue === undefined) {
         filterValue = referenceData.range.min;
     }
-
-    const handleRangeFilter = useCallback(
-        (range: Range) => {
-            column.setFilterValue(range.min);
-        },
-        [column]
-    );
 
     const filteredValues: number[] = (column.getFilteredValues(true, naValue) as number[]).map((v) => toNegLog10(v));
 
@@ -87,7 +87,7 @@ export const PValueFilter = ({ column }: FilterColumn) => {
     );
 };
 
-export const HistogramFilter = ({ column }: FilterColumn) => {
+export const HistogramFilter = ({ column, isLoading = false }: FilterColumn) => {
     const naValue = column.columnDef.meta?.naValue || DEFAULT_NA_VALUE;
     const title = column.columnDef.header!.toString();
 
@@ -98,7 +98,15 @@ export const HistogramFilter = ({ column }: FilterColumn) => {
             values,
             range: _generateDataRange(values),
         };
-    }, [column, naValue]);
+    }, [column, naValue, isLoading]);
+
+    const handleRangeFilter = useCallback(
+        (range: Range) => {
+            // TODO / FIXME: create a filterFn that takes a range
+            column.setFilterValue(range);
+        },
+        [column]
+    );
 
     if (!referenceData.range) {
         return <NoValidValueAlert columnName={title} />;
@@ -109,14 +117,6 @@ export const HistogramFilter = ({ column }: FilterColumn) => {
     if (filterValue === undefined) {
         filterValue = referenceData.range;
     }
-
-    const handleRangeFilter = useCallback(
-        (range: Range) => {
-            // TODO / FIXME: create a filterFn that takes a range
-            column.setFilterValue(range);
-        },
-        [column]
-    );
 
     const filteredValues: number[] = column.getFilteredValues(true, naValue) as number[];
 

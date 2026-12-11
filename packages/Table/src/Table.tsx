@@ -50,11 +50,12 @@ export interface TableProps {
     options?: TableOptions;
     columns: TableColumn[];
     data: TableData;
+    isLoading?: boolean;
     rowSelection?: RowSelectionState | string[];
 }
 
 // TODO: use table options to initialize the state (e.g., initial sort, initial filter)
-const Table = ({ id, columns, data, options, rowSelection }: TableProps) => {
+const Table = ({ id, columns, data, options, rowSelection, isLoading = false }: TableProps) => {
     const [sorting, setSorting] = useState<SortingState>([]);
     const [globalFilter, setGlobalFilter] = useState("");
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -368,6 +369,11 @@ const Table = ({ id, columns, data, options, rowSelection }: TableProps) => {
     }
 
     const table = useReactTable(reactTableOptions);
+    const tableColumns = table.getAllColumns();
+    const filterableColumns = useMemo(
+        () => tableColumns.filter((column) => column.columnDef.enableColumnFilter),
+        [tableColumns]
+    );
 
     const rowModel = showOnlySelected ? table.getSelectedRowModel() : table.getRowModel();
 
@@ -386,7 +392,8 @@ const Table = ({ id, columns, data, options, rowSelection }: TableProps) => {
         <div className={styles["table-outer-container"]}>
             {showColumnFilters && (
                 <ColumnFilterControls
-                    filterableColumns={table.getAllColumns().filter((x) => x.columnDef.enableColumnFilter)}
+                    filterableColumns={filterableColumns}
+                    isLoading={isLoading}
                     activeFilters={columnFilters}
                     coreRowCount={table.getCoreRowModel().rows.length}
                     onRemoveAll={() => setColumnFilters([])}

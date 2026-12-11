@@ -179,3 +179,24 @@
         border-bottom: none;
     }
 }
+
+.loading-content {
+    opacity: 0.65;
+}
+
+.loading-overlay {
+    position: absolute;
+    inset: 8px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: rgb(226 232 240 / 55%);
+    color: #374151;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+}

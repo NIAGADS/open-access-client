@@ -7,7 +7,6 @@
         "build-genomicsdb": "next build",
         "start-genomicsdb": "next start",
         "build-app": "next build",
-        "start-app": "next start",
         "start-dev-app": "next dev",
         "lint": "next lint"
     },

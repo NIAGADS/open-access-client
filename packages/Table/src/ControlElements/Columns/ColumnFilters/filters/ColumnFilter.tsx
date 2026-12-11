@@ -22,16 +22,16 @@ import { TextColumnFilter } from "./TextColumnFilters";
  * @param props.column - The TanStack React Table column instance containing:
  * @returns A filter UI component appropriate for the column type
  */
-const ColumnFilter = ({ column }: FilterColumn) => {
+const ColumnFilter = ({ column, isLoading = false }: FilterColumn) => {
     const meta = column.columnDef.meta!;
 
     if (NUMERIC_CELL_TYPES.includes(meta.type)) {
-        if (meta.type === "pvalue") return <PValueFilter column={column} />;
-        // if (column.columnDef.meta?.filterType === "range") return  <RangeFitler column={column} />;
-        return <HistogramFilter column={column} />;
+        if (meta.type === "pvalue") return <PValueFilter column={column} isLoading={isLoading} />;
+        // if (column.columnDef.meta?.filterType === "range") return  <RangeFitler column={column} isLoading={isLoading} />;
+        return <HistogramFilter column={column} isLoading={isLoading} />;
     }
 
-    return <TextColumnFilter column={column} />;
+    return <TextColumnFilter column={column} isLoading={isLoading} />;
 };
 
 export default ColumnFilter;

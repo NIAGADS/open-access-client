@@ -7,6 +7,7 @@ export interface RowValueSummary {
 
 export interface FilterColumn {
     column: Column<any, unknown>;
+    isLoading?: boolean;
 }
 
 export interface FilterProps extends FilterColumn {

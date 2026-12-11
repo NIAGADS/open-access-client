@@ -13,32 +13,28 @@ import { NoValidValueAlert } from "./NoValidValueAlert";
 import { RichSelect } from "@niagads/ui/client";
 import styles from "./column-filter.module.css";
 
-export const TextColumnFilter = ({ column }: FilterColumn) => {
+export const TextColumnFilter = ({ column, isLoading = false }: FilterColumn) => {
     const meta = column.columnDef.meta!;
     const naValue = meta.naValue || DEFAULT_NA_VALUE;
     const isTopicFilter = column.columnDef.id === AGGEGRATE_TOPICS_COLUMN_ID;
 
     // get "reference" unique values -> all possible values in pre-filtered data
-    const valueCounts: Map<string, number> = useMemo(() => column.getUniqueValues(), [column.id]);
+    const valueCounts: Map<string, number> = useMemo(() => column.getUniqueValues(), [column, isLoading]);
     const naCount = valueCounts.get(naValue) || 0;
 
-    // return No Valid Values if every value in the unfiltered column is NA
-    if (naCount && valueCounts.size === 1) {
-        return <NoValidValueAlert columnName={column.columnDef.header!.toString()} />;
-    }
-
     const categoryLimit = meta.filterType === "pie" ? MAX_PIE_SLICES : isTopicFilter ? MAX_TOPICS : MAX_SELECT_OPTS;
-    const totalRows = column.getFacetedRowModel().rows.length;
+
     // otherwise, sort and consolidate the value map
     const referenceValues = useMemo(() => {
         if (isTopicFilter) {
+            const totalRows = column.getFacetedRowModel().rows.length;
             // filter out redundant topics
             const effectiveValueCounts = new Map([...valueCounts].filter(([, count]) => count !== totalRows));
             return _organizeValueCounts(effectiveValueCounts, naValue, categoryLimit, true);
         }
 
         return _organizeValueCounts(valueCounts, naValue, categoryLimit);
-    }, [column.id]);
+    }, [valueCounts, naValue, categoryLimit, isTopicFilter]);
 
     // get faceted values and do the same
     const filteredValueCount = column.getFacetedUniqueValues();
@@ -52,9 +48,14 @@ export const TextColumnFilter = ({ column }: FilterColumn) => {
             isTopicFilter,
             referenceValues.otherValues
         );
-    }, [Array.from(filteredValueCount.entries())]);
+    }, [filteredValueCount, naValue, categoryLimit, isTopicFilter, referenceValues.otherValues]);
 
     const FilterProps = { column, referenceValues, filteredValues };
+
+    // return No Valid Values if every value in the unfiltered column is NA
+    if (naCount && valueCounts.size === 1) {
+        return <NoValidValueAlert columnName={column.columnDef.header!.toString()} />;
+    }
 
     if (meta.type === "boolean") {
         return <BooleanFilter {...FilterProps} />;
@@ -90,7 +91,7 @@ export const PieChartFilter = ({ column, referenceValues, filteredValues }: Filt
                 id: key,
                 value: count,
             })),
-        [column.id]
+        [referenceValues.counts]
     );
 
     // need to build same object for filtered data (inner pie), but

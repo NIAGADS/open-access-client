@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 
 import { Tab, TabBody, TabHeader, Tabs } from "@niagads/ui/client";
+import { LoadingSpinner } from "@niagads/ui";
 
 import { TableViewContent } from "./TableView";
 import { tableDataKey, useTableData } from "./useTableData";
@@ -28,15 +29,16 @@ export const TabbedTableView = ({ config, selectedTab, onTabChange, label }: Tab
 
     // Navigation needs count metadata, not row arrays. Tag counts with their source
     // identity so a late result from a replaced source cannot label the new table.
-    const [counts, setCounts] = useState<Record<string, { key: string; count: number }>>({});
-    const updateCount = useCallback((id: string, key: string, count: number | undefined) => {
+    const [counts, setCounts] = useState<Record<string, { key: string; count: number | undefined; loading: boolean }>>(
+        {}
+    );
+    const updateCount = useCallback((id: string, key: string, count: number | undefined, loading: boolean) => {
         setCounts((previous) => {
             // Avoid rerendering navigation when a subscriber reports the same metadata.
-            if (previous[id]?.key === key && previous[id]?.count === count) return previous;
-            const next = { ...previous };
-            if (count === undefined) delete next[id];
-            else next[id] = { key, count };
-            return next;
+            if (previous[id]?.key === key && previous[id]?.count === count && previous[id]?.loading === loading) {
+                return previous;
+            }
+            return { ...previous, [id]: { key, count, loading } };
         });
     }, []);
     // Explicit totals win over loaded-row counts (important for paginated endpoints).
@@ -84,14 +86,24 @@ export const TabbedTableView = ({ config, selectedTab, onTabChange, label }: Tab
         <Tabs variant="integrated" label={label} selectedTab={activeId} onTabChange={selectTab}>
             {tabs.map((tab) => {
                 const count = getCount(tab);
+                const loading = counts[tab.id]?.key === tableDataKey(tab.table) && counts[tab.id].loading;
                 const tabLabel = `${tab.label}${count !== undefined ? ` (${count.toLocaleString("en-US")})` : ""}`;
                 return (
                     <Tab key={tab.id} id={tab.id} label={tabLabel}>
                         <TabHeader>
-                            {tab.label}
-                            {count !== undefined && (
-                                <span className={styles.count}> ({count.toLocaleString("en-US")})</span>
-                            )}
+                            <div className={styles.tabHeader}>
+                                <span>
+                                    {tab.label}
+                                    {count !== undefined && (
+                                        <span className={styles.count}> ({count.toLocaleString("en-US")})</span>
+                                    )}
+                                </span>
+                                {loading && (
+                                    <div role="status" aria-label="Loading records">
+                                        <LoadingSpinner message="" size="sm" />
+                                    </div>
+                                )}
+                            </div>
                         </TabHeader>
                         <TabBody>
                             <TablePanel
@@ -121,15 +133,15 @@ function TablePanel({
     tab: TableTabConfig;
     renderView: boolean;
     fetchEnabled: boolean;
-    onCount: (id: string, key: string, count: number | undefined) => void;
+    onCount: (id: string, key: string, count: number | undefined, loading: boolean) => void;
 }) {
     // Background mode enables all subscribers immediately; onSelect enables visited tabs.
     const state = useTableData(tab.table, fetchEnabled);
     const key = tableDataKey(tab.table);
     const count = state.data?.length;
     useEffect(() => {
-        onCount(tab.id, key, count);
-    }, [tab.id, key, count, onCount]);
+        onCount(tab.id, key, count, state.loading);
+    }, [tab.id, key, count, state.loading, onCount]);
     // Only the expensive table/filter tree is deferred. Once rendered, the wrapper hides
     // it instead of unmounting it, preserving pagination, sorting and filter state.
     return renderView ? <TableViewContent config={tab.table} state={state} /> : null;
