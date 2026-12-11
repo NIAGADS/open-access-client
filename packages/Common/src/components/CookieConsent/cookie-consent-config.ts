@@ -2,7 +2,7 @@ import * as CookieConsent from "vanilla-cookieconsent";
 
 export const runCookieConsent = () => {
     return CookieConsent.run({
-        mode: "opt-out",
+        mode: "opt-in",
 
         cookie: {
             name: "site_cookie_consent",
@@ -17,7 +17,7 @@ export const runCookieConsent = () => {
                 readOnly: true,
             },
             analytics: {
-                enabled: true,
+                enabled: false,
                 autoClear: {
                     cookies: [{ name: /^_ga/ }, { name: "_gid" }],
                 },
@@ -31,7 +31,7 @@ export const runCookieConsent = () => {
                     consentModal: {
                         title: "Cookie preferences",
                         description:
-                            "We use Google Analytics to understand website traffic and how visitors use NIAGADS resources. You can opt out at any time.",
+                            "With your permission, we use Google Analytics to understand website traffic and how visitors use NIAGADS resources. Analytics is optional, and you can change your choice at any time.",
                         acceptAllBtn: "Allow analytics",
                         acceptNecessaryBtn: "Decline analytics",
                         showPreferencesBtn: "Preferences",
