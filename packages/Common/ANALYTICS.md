@@ -93,6 +93,36 @@ For deployment, configure the environment variable in the hosting environment be
 
 **Important:** Do not install a separate Google Analytics script when GTM is already managing the same tracking. This can cause duplicate events.
 
+### Consent Updates in GTM
+
+`CookieConsent` pushes the saved analytics preference to `window.dataLayer` during initialization and whenever consent changes, before updating GTM rendering:
+
+```javascript
+{
+    event: "analytics_consent_update",
+    analytics_allowed: true // false when analytics is declined
+}
+```
+
+This event is pushed directly rather than through `trackEvent()`, so withdrawal is communicated even when custom tracking is disabled. Before acceptance, it remains queued without loading GTM.
+
+The container administrator must configure and publish the following in GTM:
+
+1. Create a Data Layer Variable named `Analytics Allowed` for `analytics_allowed` (version 2).
+2. Create or reuse a Constant variable named `GA4 Measurement ID` containing the existing GA4 destination's `G-...` measurement ID. Use the same variable in the Google tag configuration.
+3. Create a Custom Event trigger for `analytics_consent_update`.
+4. Attach that trigger to a Custom HTML tag containing:
+
+```html
+<script>
+    window["ga-disable-" + {{GA4 Measurement ID}}] = !{{Analytics Allowed}};
+</script>
+```
+
+Set the tag firing option to **Once per event**, so both withdrawal and reacceptance update the flag. The GA4 measurement ID stays in GTM; no additional application environment variable is needed.
+
+The application event alone does not disable already-running GA4 collection. The GTM listener must be published. Verify acceptance, withdrawal, and reacceptance using Tag Assistant and browser Network requests, without reloading. Configure equivalent handling for any additional analytics destinations in the container.
+
 ## Tracking Events
 
 Import the shared tracking function and event definitions:

@@ -17,7 +17,22 @@ export const CookieConsent = ({ gtmId }: { gtmId: string | undefined }) => {
         const handleConsentUpdate = () => {
             if (!active) return;
 
-            setAnalyticsEnabled(acceptedCategory("analytics"));
+            const enabled = acceptedCategory("analytics");
+            const analyticsWindow = window as Window & {
+                dataLayer?: Record<string, unknown>[];
+            };
+
+            analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
+            // Sends consent updates for a GTM listener to stop/resume automatic GA4 tracking without reloading.
+            // TODO: Configure and publish the listener described in Common/ANALYTICS.md, "Consent Updates in GTM".
+            // Then verify accept → decline → accept stops and resumes GA4 network requests.
+            // GTM listener configuration and end-to-end verification are still pending.
+            analyticsWindow.dataLayer.push({
+                event: "analytics_consent_update",
+                analytics_allowed: enabled,
+            });
+
+            setAnalyticsEnabled(enabled);
         };
 
         window.addEventListener("cc:onConsent", handleConsentUpdate);
