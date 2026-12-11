@@ -1,7 +1,7 @@
 import "./globals.css";
 
 import { APP_METADATA } from "@/data/metadata";
-import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
+import { CookieConsent } from "@niagads/common";
 import { LoadingProvider } from "@/components/providers";
 import { MainLayout } from "@/components/MainLayout";
 import type React from "react";

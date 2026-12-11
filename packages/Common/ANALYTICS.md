@@ -48,7 +48,7 @@ npm install --workspace niagads-main @niagads/common
 
 Replace `niagads-main` with the relevant workspace name.
 
-Next.js applications also require a compatible version of `@next/third-parties`.
+Common provides `CookieConsent`, including its GTM and cookie consent dependencies, for Next.js applications.
 
 The shared analytics package is framework-independent and can be used by other browser-based applications.
 
@@ -57,7 +57,7 @@ The shared analytics package is framework-independent and can be used by other b
 Pass the GTM container ID from the server layout to the application's consent component. It loads GTM after analytics consent:
 
 ```tsx
-import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
+import { CookieConsent } from "@niagads/common";
 
 export default function RootLayout({
     children,
@@ -229,6 +229,15 @@ Analytics integrations should be tested before deployment.
 6. Confirm that the appropriate GA4 tag fires.
 7. Check the **Hits Sent** tab to verify the event was sent.
 8. Open GA4 DebugView and confirm the event and its parameters.
+
+### Resetting Cookie Consent in Development
+
+To clear the saved consent choice and show the banner again, run this in the browser's DevTools console:
+
+```javascript
+document.cookie = "site_cookie_consent=; Max-Age=0; Path=/";
+location.reload();
+```
 
 ### Verified Integration
 

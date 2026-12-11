@@ -2,7 +2,7 @@
 
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { GoogleTagManager } from "@next/third-parties/google";
 import { acceptedCategory } from "vanilla-cookieconsent";
