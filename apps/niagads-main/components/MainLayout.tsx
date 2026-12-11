@@ -30,19 +30,26 @@ export const MainLayoutContent = ({ children }: MainLayoutProps) => {
     const pathname = usePathname();
     return (
         <div className="app-container">
-            <Header
-                logo={<Image width={200} height={60} src={logo} alt="NIAGADS" loading="eager" />}
-                links={navigationLinks.map((link) => ({
-                    ...link,
-                    active: link.url.startsWith("/") && (pathname === link.url || pathname.startsWith(`${link.url}/`)),
-                    url: link.url,
-                }))}
-                linkComponent={Link}
-                mobileMenu
-                mobileMenuConfig={{
-                    footer: <div>NIAGADS</div>,
-                }}
-            />
+            <div className="site-header">
+                <div className="site-announcement">
+                    This repository is under review for potential modification in compliance with Administration
+                    directives.
+                </div>
+                <Header
+                    logo={<Image width={200} height={60} src={logo} alt="NIAGADS" loading="eager" />}
+                    links={navigationLinks.map((link) => ({
+                        ...link,
+                        active:
+                            link.url.startsWith("/") && (pathname === link.url || pathname.startsWith(`${link.url}/`)),
+                        url: link.url,
+                    }))}
+                    linkComponent={Link}
+                    mobileMenu
+                    mobileMenuConfig={{
+                        footer: <div>NIAGADS</div>,
+                    }}
+                />
+            </div>
             <div className="content-container">
                 <main className="main-content">{children}</main>
             </div>

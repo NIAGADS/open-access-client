@@ -59,6 +59,26 @@ body {
     color: var(--foreground);
     font-family: var(--font-family-sans);
 }
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 101;
+    flex-shrink: 0;
+}
+.site-header > header {
+    position: relative;
+}
+.site-announcement {
+    padding: 0.625rem 1rem;
+    background-color: var(--yellow);
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-align: center;
+}
+.app-container > .content-container {
+    padding-top: 0;
+}
 h1,
 h2,
 h3,
@@ -95,9 +115,9 @@ a {
     text-decoration: none;
 }
 
-/* #ecosystem {
-    scroll-margin-top: calc(var(--header-height) + 0.25rem);
-} */
+#ecosystem {
+    scroll-margin-top: calc(var(--header-height) + 3rem);
+}
 .content-section-centered {
     padding: 3rem 1.5rem;
 }
