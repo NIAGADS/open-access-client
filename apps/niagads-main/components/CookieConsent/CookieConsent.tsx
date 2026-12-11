@@ -1,14 +1,14 @@
 "use client";
 
+import "vanilla-cookieconsent/dist/cookieconsent.css";
+
 import { useEffect, useRef, useState } from "react";
+
 import { GoogleTagManager } from "@next/third-parties/google";
 import { acceptedCategory } from "vanilla-cookieconsent";
 import { runCookieConsent } from "./cookie-consent-config";
-import "vanilla-cookieconsent/dist/cookieconsent.css";
 
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-
-export const CookieConsent = () => {
+export const CookieConsent = ({ gtmId }: { gtmId: string | undefined }) => {
     const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
     const analyticsStarted = useRef(false);
 
@@ -44,7 +44,7 @@ export const CookieConsent = () => {
             window.removeEventListener("cc:onConsent", handleConsentUpdate);
             window.removeEventListener("cc:onChange", handleConsentUpdate);
         };
-    }, []);
+    }, [gtmId]);
 
     return analyticsEnabled && gtmId ? <GoogleTagManager gtmId={gtmId} /> : null;
 };

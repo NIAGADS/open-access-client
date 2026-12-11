@@ -1,9 +1,9 @@
 import "./globals.css";
 
 import { APP_METADATA } from "@/data/metadata";
+import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
 import { LoadingProvider } from "@/components/providers";
 import { MainLayout } from "@/components/MainLayout";
-import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
 import type React from "react";
 import logo from "@public/niagads-logo.svg";
 
@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <LoadingProvider>
                     <MainLayout>{children}</MainLayout>
                 </LoadingProvider>
-                <CookieConsent />
+                <CookieConsent gtmId={process.env.GTM_ID} />
             </body>
         </html>
     );
