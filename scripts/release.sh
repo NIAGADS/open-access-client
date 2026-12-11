@@ -14,4 +14,5 @@ npm run build-fresh
 
 npx lerna version --no-private
 
-npx lerna publish from-package
+echo "VERSIONS READY TO PUBLISH AND RELEASE"
+echo "Please create a PR and continue the release process"

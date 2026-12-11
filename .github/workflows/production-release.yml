@@ -40,22 +40,25 @@ jobs:
       - name: publish packages
         env:
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
-        run: ./scripts/release.sh
+        run: npx lerna publish from-package --yes
 
   adsp-production-release:
     runs-on: ubuntu-latest
     needs: publish-packages
+    environment: production
     steps:
       - name: Check out
         uses: actions/checkout@v6
       - name: Log in to AWS for the ECR push (OIDC)
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: arn:aws:iam::202378094316:role/oa-client-ecr-push
+          role-to-assume: arn:aws:iam::202378094316:role/oa-client-ecr-push-production
           role-session-name: gh-oa-ecr-push-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
       - name: build image and push to ECR
-        run: ./scripts/build-docker.sh adsp prod
+        env:
+          BUILD: "prod"
+        run: ./scripts/build-docker.sh adsp production
 
   adsp-staging-deploy:
     needs: adsp-production-release
@@ -70,17 +73,18 @@ jobs:
   niagads-main-production-release:
     runs-on: ubuntu-latest
     needs: publish-packages
+    environment: production
     steps:
       - name: Check out
         uses: actions/checkout@v6
       - name: Log in to AWS for the ECR push (OIDC)
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: arn:aws:iam::202378094316:role/oa-client-ecr-push
+          role-to-assume: arn:aws:iam::202378094316:role/oa-client-ecr-push-production
           role-session-name: gh-oa-ecr-push-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
       - name: build image and push to ECR
-        run: ./scripts/build-docker.sh niagads-main prod
+        run: ./scripts/build-docker.sh niagads-main production
 
   niagads-main-staging-deploy:
     needs: niagads-main-production-release
