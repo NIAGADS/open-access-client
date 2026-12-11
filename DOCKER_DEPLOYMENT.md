@@ -22,7 +22,7 @@ Configuration is separated by lifecycle:
 
 | File | Purpose |
 | --- | --- |
-| `.env` | Compose-level deployment settings, including ports, log location, group ID, and `BUILD` |
+| `.env` | Compose-level deployment settings, including ports and `BUILD` |
 | `dev.build.env.local` | Application values needed during image creation for `dev` builds, copied into image as `.env.local` |
 | `prod.build.env.local` | Application values needed during image creation for `prod` or `staging` builds, copied into image as `.env.local` |
 | `runtime.env` | Values supplied when the container starts, including credentials and other secrets |
@@ -42,7 +42,7 @@ For automated staging and production builds, the content of `runtime.env` can be
 
 ## Compose deployment
 
-Set the copied configuration values and ensure the host log directory exists with the required group write permissions.
+Set the copied configuration values for the deployment host.
 
 Build one service image:
 
@@ -84,7 +84,7 @@ docker push <YOUR_DOCKERHUB_USERNAME>/<repository_name>:<new_tag>
 
 ## Deploying a pre-built image
 
-Pre-built images can be run directly on a deployment host. Supply the runtime configuration, host log volume, network, webmaster group id, and published port at container creation time:
+Pre-built images can be run directly on a deployment host. Supply the runtime configuration, network, and published port at container creation time:
 
 ```sh
 docker run -d \
@@ -92,9 +92,7 @@ docker run -d \
   --restart unless-stopped \
   --network oa-network \
   -p <host-port>:3000 \
-  --group-add <webmaster-gid>
   --env-file <secure-path>/runtime.env \
-  -v <host-log-directory>:/var/log/app \
   <image>:<tag>
 ```
 
@@ -109,11 +107,11 @@ docker network create oa-network
 Example:
 
 ```bash
- docker run -d --name adsp-data-client --restart unless-stopped --network oa-network -p 3003:3000 --group-add 1004 -v /mnt/www/logs:/var/log/app fossilfriend/niagads-beta-adsp-data:beta-v1
+ docker run -d --name adsp-data-client --restart unless-stopped --network oa-network -p 3003:3000 fossilfriend/niagads-beta-adsp-data:beta-v1
  ```
 
-## Logging
+## Runtime and logging
 
-Application output is written to `/var/log/app/<application>.log` in the container. Mount `/var/log/app` to a host-managed log directory and manage retention and rotation on the host.
+Production and staging use a distroless Node 24 runtime running as its default unprivileged `nonroot` user. npm, a shell, and OS package managers are not included. Development retains the standard Node image and npm.
 
-The container runs as the unprivileged `node` user. The mounted log directory must be writable by that user through the configured group (webmaster) membership.
+All deployment modes write application output to stdout/stderr, accessible with `docker logs <container-name>`. The images no longer write application log files to a host-mounted directory. Persistent log collection, including journald configuration, is deferred and must be configured separately before deployments that require retained logs.

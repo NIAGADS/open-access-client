@@ -30,8 +30,7 @@ ARG APP_DIR
 COPY apps/${APP_DIR}/ .
 COPY --from=scripts use-canary.mjs /tmp/use-canary.mjs
 
-# 1. Tell Git to downgrade SSH requests back to HTTPS
-# 2. substitute canary versions for @niagads packages for staging builds
+# 1. substitute canary versions for @niagads packages for staging builds
 
 RUN node /tmp/use-canary.mjs \
     && npm install --package-lock=false
@@ -67,8 +66,6 @@ RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
 
-ARG APP_NAME
-ENV LOG_FILE="/var/log/app/${APP_NAME}.log"
 WORKDIR /app
 
 
@@ -85,21 +82,21 @@ EXPOSE 3000
 
 USER node
 
-CMD sh -c 'exec npm run start-dev-app >> "$LOG_FILE" 2>&1'
+CMD ["npm", "run", "start-dev-app"]
 
-FROM base-runner AS prod-runner
+FROM gcr.io/distroless/nodejs24-debian13:nonroot AS prod-runner
+
+WORKDIR /app
 
 # only need compiled app
 COPY --from=prod-builder /app/node_modules ./node_modules
 COPY --from=prod-builder /app/.next ./.next
 COPY --from=prod-builder /app/public ./public
 COPY --from=prod-builder /app/package.json ./package.json
-COPY --from=prod-builder --chown=node:node /app/.env.local ./.
+COPY --from=prod-builder /app/.env.local ./.
 
 EXPOSE 3000
 
-USER node
-
-CMD sh -c 'exec npm run start-app >> "$LOG_FILE" 2>&1'
+CMD ["node_modules/next/dist/bin/next", "start"]
 
 FROM prod-runner AS staging-runner

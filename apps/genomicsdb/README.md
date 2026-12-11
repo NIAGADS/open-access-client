@@ -57,38 +57,4 @@ There is troubleshooting information for `nx` in the mono-repo README.
 
 ## Docker Deployment
 
-**KeyDB Caching has been removed from the project; the Docker deployment has not yet been updated.  Do not USE for now**
-
-> NOTE: temporary **beta** instructions: will change when packages are published and can do a sparse checkout
-
-> NOTE: temporary **beta** instruction: will change when `npm run genomicsdb-build` runs successfuly (when all broken or dead code is removed)
-
-For now: the `docker-compose.yaml`, `genomicsdb.Dockerfile`, and `genomicsdb.docker.env.sample` have been **moved to the root monorepo directory**, so that the Docker container can be deployed despite the broken build
-
-- rename `genomicsdb.docker.env.sample`  to `.env` and follow the instructions as in the [Environment Section](#environment).
-
-### Environment
-
-Rename `docker.env.sample` to `.env`
-
-```cp docker.env.sample .env```
-
-and edit as necessary for your envronment:
-
-- **HOST_KEYDB_PORT**: forward to this port access the `KeyDB` cache via `localhost` on the host machine
-- **HOST_CLIENT_PORT**: forward to this port access the client application via `localhost` on the host machine
-- **KEYDB_DATA_DIR**: cache data is not stored in the docker container, please provide the full path to the data storage location on the host machine
-
-> Create the parent directories for the KEYDB_DATA_DIR only; Docker will create the target directory.  i.e., if your KEYDB_DATA_DIR is `/data/cache/keydb`, create the `/data/cache` parent directories only.
-
-### Deployment
-
-> NOTE: currently the docker container only deploys the cache database service.  Application service will be added soon.
-
-To deploy the cache, run the following
-
-```docker compose up -d genomicsdb-cachedb```
-
-To deploy the client, run the following:
-
-```docker compose up -d genomicsdb-app```
+See the shared [Docker deployment guide](../../DOCKER_DEPLOYMENT.md) for configuration, builds, and deployment. The Compose service name is `genomicsdb`.
