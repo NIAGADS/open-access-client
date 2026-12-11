@@ -21,7 +21,7 @@ on:
       env:
         description: The environment to deploy to
         type: choice
-        options: [staging]
+        options: [staging, production]
       version:
         description: Image version to pull from ECR, e.g. v27
         type: string
