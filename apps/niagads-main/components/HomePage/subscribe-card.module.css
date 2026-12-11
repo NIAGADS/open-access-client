@@ -1,75 +1,77 @@
-.subscribe-card-body {
+.subscribe-card {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border-radius: var(--border-radius-lg);
+    background: var(--dark-blue);
+    color: var(--white);
 }
 
 .subscribe-card-header {
     display: flex;
     align-items: center;
     gap: 1rem;
-    min-width: 0;
+}
+
+.subscribe-card-description {
+    margin: 0;
+    color: var(--gray-200);
+    line-height: 1.5;
 }
 
 .subscribe-card-icon {
     display: flex;
-    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--border-radius-lg);
-    background: var(--gray-100);
-    color: var(--site-primary);
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+}
+
+.subscribe-card-heading {
+    margin: 0;
+    color: var(--gray-100);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
 }
 
 .subscribe-button {
     display: inline-flex;
-    flex: 0 0 auto;
     align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    min-width: 140px;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    box-sizing: border-box;
     min-height: 44px;
-    padding: 0.65rem 1rem;
-    border: 1px solid var(--secondary-blue);
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
     border-radius: var(--border-radius);
     background: var(--white);
-    color: var(--site-primary);
+    color: var(--dark-blue);
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
-    transition:
-        background-color var(--transition-fast),
-        border-color var(--transition-fast),
-        color var(--transition-fast);
+    transition: background-color var(--transition-fast);
 }
 
 .subscribe-button:hover {
-    background: var(--gray-50);
-    border-color: var(--site-primary);
-    color: var(--site-primary);
+    background: var(--gray-100);
+    color: var(--dark-blue);
     text-decoration: none;
 }
 
 .subscribe-button:focus-visible {
-    outline: 2px solid var(--secondary-blue);
-    outline-offset: 2px;
+    outline: 2px solid var(--white);
+    outline-offset: 4px;
 }
 
 .subscribe-button svg {
     flex: 0 0 auto;
-}
-
-@media (max-width: 650px) {
-    .subscribe-card-body {
-        align-items: stretch;
-        flex-direction: column;
-        gap: 1.25rem;
-    }
-
-    .subscribe-button {
-        width: 100%;
-    }
 }

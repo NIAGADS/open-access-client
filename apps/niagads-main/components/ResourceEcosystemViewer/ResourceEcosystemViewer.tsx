@@ -5,6 +5,7 @@ import { Card, CardBody, NIAGADSLogo } from "@niagads/ui";
 import { VisualizationInfo, type VisualizationInfoContent } from "@niagads/charts";
 import { Layers, ChartScatter, CodeXml, Globe } from "lucide-react";
 import styles from "./resource-ecosystem.module.css";
+import { trackEvent, ANALYTICS_EVENTS } from "@niagads/common";
 
 export type ConceptType =
     | "genes"
@@ -480,7 +481,13 @@ export function ResourceEcosystemViewer({ title, resources, resourceGroups }: Re
                             aria-pressed={selectedResourceId === resource.id}
                             onFocus={() => selectResource(resource.id)}
                             onMouseEnter={() => selectResource(resource.id)}
-                            onClick={() => selectResource(resource.id)}
+                            onClick={() => {
+                                selectResource(resource.id);
+                                trackEvent(ANALYTICS_EVENTS.RESOURCE_CLICK, {
+                                    app_name: "niagads-main",
+                                    resource_id: resource.id,
+                                });
+                            }}
                         >
                             <span className={styles.badge}>{resource.name}</span>
                         </button>

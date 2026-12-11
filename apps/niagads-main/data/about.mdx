@@ -1,56 +1,72 @@
 import { URLS } from "./url_ref";
 
-## Data Repository and Access
+## Introduction
 
-NIAGADS houses genomic, multi-omics, phenotypic, and related research data contributed by AD/ADRD
-studies and research programs. Controlled-access datasets, which require a <a href={URLS.DATA_ACCESS_REQUEST_INSTRUCTIONS} rel="noopener noreferrer" target="_blank">data access request</a>,
-include whole-genome and whole-exome sequencing, genotype data, functional genomic and other omics data, and associated phenotype
-information.
+The National Institute on Aging Genetics of Alzheimer's Disease Data Storage Site (NIAGADS) is the NIH-designated national repository for genetic and genomic data on Alzheimer's disease and related dementias (AD/ADRD). Hosted at the University of Pennsylvania since 2010, NIAGADS combines a controlled-access data repository, open-access knowledge resources, and the infrastructure that links them. Researchers around in the world can use it to find, access, analyze, and share AD/ADRD data in line with NIH policy for Controlled-Access Data Repositories.
 
-Access is managed through the <a href={URLS.DATA_SHARING_SERVICE}>NIAGADS Data Sharing Service</a> (DSS), with data shared according to NIH
-policy and the data-use limitations established by the contributing studies and institutions.
-Researchers can discover available datasets, submit Data Access Requests, and access approved data
-through the DSS.
+## Qualified-Access Data
+
+NIAGADS houses genomic, multi-omic, phenotypic, and related data contributed by AD/ADRD studies and research programs.
+These include whole-genome and whole-exome sequencing, genotype array data, functional genomic and other omics data,
+and the phenotype information that goes with them.
+
+Access is managed through the <a href={URLS.DATA_SHARING_SERVICE}>NIAGADS Data Sharing Service</a> (DSS).
+Data are shared under NIH policy and the data-use limitations set by contributing studies and institutions.
+Through the DSS, researchers can browse available datasets, submit a Data Access Request, and download approved data.
+One approval often supports many analyses and publications over the life of a study.
 
 ## Open Access Resources
 
-NIAGADS also develops and maintains public resources that make AD/ADRD genomic data and knowledge
-available without a Data Access Request. Major resources include:
+NIAGADS builds and maintains a set of open-access resources that make AD/ADRD genomic data
+and knowledge available with no access request needed:
 
-- **NIAGADS GenomicsDB** <LinkOut href={URLS.GENOMICSDB} label="Visit NIAGADS GenomicsDB" /> — integrates AD/ADRD GWAS summary statistics, ADSP sequence-derived
-  variants and annotations, and other genomic evidence, with gene-, variant-, and region-based
-  exploration.
-- **FILER** <LinkOut href={URLS.FILER} label="Visit FILER" /> — provides harmonized functional genomics and annotation datasets across human genome
-  assemblies.
-- **ADSP FunGen xQTL Browser** <LinkOut href={URLS.XQTL} label="Visit ADSP FunGen xQTL Browser" /> — provides access to AD/ADRD-relevant expression and other molecular
-  QTL results.
-- **NIAGADS Open Access Data** <LinkOut href={URLS.OPEN_ACCESS_DATA_PORTAL} label="Visit NIAGADS Open Access Data" /> — provides downloadable datasets that can be distributed without
-  controlled-access authorization.
-- **NIAGADS Open Access API** <LinkOut href={URLS.OPEN_ACCESS_API} label="Visit NIAGADS Open Access API" /> — provides programmatic access to NIAGADS open-access resources,
-  including GenomicsDB, FILER, and partner sites like ADVP.
+- **NIAGADS GenomicsDB** <LinkOut href={URLS.GENOMICSDB} label="Visit NIAGADS GenomicsDB" />: AD/ADRD GWAS summary statistics, ADSP sequence-derived variants and annotations, and other genomic evidence, searchable by gene, variant, or region.
+- **Alzheimer's Disease Variant Portal (ADVP)** <LinkOut href={URLS.ADVP} label="Visit Alzheimer's Disease Variant Portal (ADVP)" />: a curated catalog of published genetic associations with AD/ADRD.
+- **FILER** <LinkOut href={URLS.FILER} label="Visit FILER" />: harmonized functional genomics and annotation datasets across human genome assemblies.
+- **ADSP FunGen xQTL Atlas** <LinkOut href={URLS.XQTL} label="Visit ADSP FunGen xQTL Browser" />: AD/ADRD-relevant expression and other molecular QTL results.
+- **NIAGADS Open Access Data** <LinkOut href={URLS.OPEN_ACCESS_DATA_PORTAL} label="Visit NIAGADS Open Access Data" />: downloadable datasets that can be shared without qualified-access authorization.
+- **NIAGADS Open Access API** <LinkOut href={URLS.OPEN_ACCESS_API} label="Visit NIAGADS Open Access API" />: programmatic access to GenomicsDB, ADVP, FILER, and other resources, for both analysis pipelines and AI assistants.
 
-Together, these resources support finding relevant datasets to examining
-individual genes and variants, evaluating published genetic evidence, and incorporating NIAGADS data
-into computational analyses.
+These resources cover the whole research workflow: finding relevant datasets, looking up individual genes and variants,
+weighing published genetic evidence, and bringing NIAGADS data into computational and AI-driven analyses.
 
 ## Alzheimer’s Disease Sequencing Project
 
-NIAGADS has served as the Data Coordinating Center for the <a href={URLS.ADSP} rel="noopener noreferrer" target="_blank">Alzheimer’s Disease Sequencing Project
-(ADSP)</a> since 2012. NIAGADS supports the organization, harmonization, distribution, and long-term
-stewardship of ADSP genomic data and associated resources.
+NIAGADS has been the Data Coordinating Center for the <a href={URLS.ADSP} rel="noopener noreferrer" target="_blank">Alzheimer’s Disease Sequencing Project
+(ADSP)</a> since 2012. It collects, harmonizes, distributes, and stewards ADSP genomic data and related resources over the long term.
+
+## Part of the AD/ADRD Data Ecosystem
+
+- the <a href="https://www.naccdata.org/" target="_blank">National Alzheimer's Coordinating Center (NACC)</a> and the <a href="https://www.ncrad.iu.edu/" target="_blank">National Centralized Repository for Alzheimer's Disease and Related Dementias (NCRAD)</a> to link genomic data with clinical data and biosamples
+- the Alzheimer's Disease Research Centers (ADRCs), returning genotype and sequencing data generated from their participants so centers can use it in their own research
+- the <a href="https://www.adgenetics.org/" target="_blank">Alzheimer's Disease Genetics Consortium (ADGC)</a> and the <a href="https://vmacdata.org/adsp-phc" target="_blank">ADSP Phenotype Harmonization Consortium</a> to produce consistent, analysis-ready genetic and phenotype data
+- the <a href="https://adknowledgeportal.synapse.org/" target="_blank">AD Knowledge Portal (ADKP)</a> and other repositories through shared metadata and cross-links
+- the <a href="https://ida.loni.usc.edu/login.jsp" target="_blank">Laboratory of Neuroimaging (LONI)</a> to map genetic data to participant imaging when avaliable
+
+These links let researchers combine genetic, clinical, biospecimen, and other omics data across resources instead of working with each one on its own.
+
+## Get Started
+
+- Find and request data: Browse datasets and submit a Data Access Request through the <a href={URLS.DATA_SHARING_SERVICE}>DSS</a>.
+- Explore open resources: Start with <a href={URLS.GENOMICSDB} label="Visit NIAGADS GenomicsDB">GenomicsDB</a> to look up a gene or variant, or use the <a href={URLS.OPEN_ACCESS_API} label="Visit NIAGADS Open Access API">Open Access API</a> for programmatic access.
+- Share your data: NIAGADS accepts AD/ADRD genomic and related data and can help investigators meet NIH Genomic Data Sharing requirements. Contact us to plan a submission.
+- Get help: <a href="https://niagads.scrollhelp.site/support?l=en" label="See NIAGADS Support Documentation">Support Documentation</a>
 
 ## Support for the Research Community
 
-NIAGADS is happy to provide expertise and guidance to researchers working with AD/ADRD genomic data. This
-includes assistance with data discovery and access, data-sharing plans, letters of support for grant
-applications, identification of appropriate external repositories and resources, and technical
-guidance for the analysis and interpretation of datasets housed at NIAGADS. If you have questions for our team, please email <a href={URLS.HELP_EMAIL}>help@niagads.org</a>.
+NIAGADS staff provide expertise and guidance to researchers working with AD/ADRD genomic data, including:
+
+- finding and accessing data
+- data-sharing plans and letters of support for grant applications
+- identifying the right external repositories and resources
+- technical guidance on analyzing and interpreting NIAGADS datasets
+
+Contact us at <a href={URLS.HELP_EMAIL}>help@niagads.org</a>.
 
 ## Funding
 
-NIAGADS is supported by an NIH/NIA cooperative agreement (U24-AG041689).
+NIAGADS is supported by a cooperative agreement from the National Institute on Aging, National Institutes of Health (U24-AG041689), and is hosted at the University of Pennsylvania Perelman School of Medicine.
 
 ## How to Cite
 
-For information on how to cite NIAGADS, data obtained from either the NIAGADS repository, or our
-Open Access Ecosystem, please see our <a href={URLS.HOW_TO_CITE_FAQ}>FAQ</a>.
+To cite NIAGADS, data obtained from the NIAGADS repository, or our open-access resources, see our <a href={URLS.HOW_TO_CITE_FAQ}>FAQ</a>.

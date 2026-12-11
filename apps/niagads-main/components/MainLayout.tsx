@@ -8,21 +8,22 @@ import Link from "next/link";
 import React, { type ReactNode } from "react";
 import logo from "@public/niagads-logo.svg";
 import { usePathname } from "next/navigation";
+import { showPreferences } from "vanilla-cookieconsent";
 
 interface MainLayoutProps {
     children: ReactNode;
 }
 
 const navigationLinks = [
-    { text: "About Us", url: "/about" },
+    { text: "About", url: "/about" },
     { text: "News", url: "/news" },
     { text: "Publications", url: "/publications" },
-    {
-        text: "Cite and Acknowledge",
-        url: "https://niagads.scrollhelp.site/support/acknowledging-and-citing-niagads-and-datasets",
-    },
-    { text: "Help", url: "https://niagads.scrollhelp.site/support" },
-    { text: "Contact Us", url: "/contact-us" },
+    // {
+    //     text: "Cite and Acknowledge",
+    //     url: "https://niagads.scrollhelp.site/support/acknowledging-and-citing-niagads-and-datasets",
+    // },
+    { text: "Help", url: "https://niagads.scrollhelp.site/support", external: true },
+    { text: "Contact", url: "/contact-us" },
 ];
 
 export const MainLayoutContent = ({ children }: MainLayoutProps) => {
@@ -51,8 +52,13 @@ export const MainLayoutContent = ({ children }: MainLayoutProps) => {
                 links={[
                     { display: "About", url: "/about" },
                     { display: "Contact", url: "/contact-us" },
-                    { display: "Privacy", url: "#" },
-                    { display: "Terms", url: "#" },
+                    { display: "Privacy", url: "/privacy-policy" },
+                    { display: "Cookie Settings", onClick: () => showPreferences() },
+                    {
+                        display: "Terms",
+                        url: "https://niagads.scrollhelp.site/support/code-of-conduct",
+                        external: true,
+                    },
                 ]}
             />
             <BackToTop />

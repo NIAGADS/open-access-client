@@ -1,5 +1,6 @@
-import styles from "./hero-quick-links.module.css";
 import { Database, Dna, Upload } from "lucide-react";
+
+import styles from "./hero-quick-links.module.css";
 
 export const HeroQuickLinks = () => {
     return (
@@ -28,8 +29,8 @@ export const HeroQuickLinks = () => {
                 <span className={styles["hero-quick-link-title"]}>Submit Data</span>
                 <span className={styles["hero-quick-link-arrow"]}>→</span>
             </a>
-            {/* <a
-                href="https://adsp-data.niagads.org/"
+            <a
+                href="https://adsp.niagads.org/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles["hero-quick-link"]}
@@ -39,7 +40,7 @@ export const HeroQuickLinks = () => {
                 </span>
                 <span className={styles["hero-quick-link-title"]}>ADSP Data</span>
                 <span className={styles["hero-quick-link-arrow"]}>→</span>
-            </a> */}
+            </a>
         </div>
     );
 };

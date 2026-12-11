@@ -95,6 +95,8 @@ export const MobileMenu = ({
                         <Link
                             key={`${link.text}-${link.url}`}
                             href={link.url}
+                            target={link.external ? "_blank" : undefined}
+                            rel={link.external ? "noopener noreferrer" : undefined}
                             className={`${styles["mobile-menu-link"]} ${link.active ? styles.active : ""}`}
                             onClick={onClose}
                             aria-current={link.active ? "page" : undefined}
