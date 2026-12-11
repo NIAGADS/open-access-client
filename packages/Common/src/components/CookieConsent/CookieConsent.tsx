@@ -2,7 +2,7 @@
 
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { GoogleTagManager } from "@next/third-parties/google";
 import { acceptedCategory } from "vanilla-cookieconsent";
@@ -10,28 +10,14 @@ import { runCookieConsent } from "./cookie-consent-config";
 
 export const CookieConsent = ({ gtmId }: { gtmId: string | undefined }) => {
     const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
-    const analyticsStarted = useRef(false);
 
     useEffect(() => {
         let active = true;
 
-        const updateAnalytics = (enabled: boolean) => {
+        const handleConsentUpdate = () => {
             if (!active) return;
 
-            if (!enabled && analyticsStarted.current) {
-                window.location.reload();
-                return;
-            }
-
-            if (enabled && gtmId) {
-                analyticsStarted.current = true;
-            }
-
-            setAnalyticsEnabled(enabled);
-        };
-
-        const handleConsentUpdate = () => {
-            updateAnalytics(acceptedCategory("analytics"));
+            setAnalyticsEnabled(acceptedCategory("analytics"));
         };
 
         window.addEventListener("cc:onConsent", handleConsentUpdate);
@@ -44,7 +30,7 @@ export const CookieConsent = ({ gtmId }: { gtmId: string | undefined }) => {
             window.removeEventListener("cc:onConsent", handleConsentUpdate);
             window.removeEventListener("cc:onChange", handleConsentUpdate);
         };
-    }, [gtmId]);
+    }, []);
 
     return analyticsEnabled && gtmId ? <GoogleTagManager gtmId={gtmId} /> : null;
 };

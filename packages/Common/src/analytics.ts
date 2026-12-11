@@ -1,7 +1,9 @@
+import { acceptedCategory } from "vanilla-cookieconsent";
+
 export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
 
 export function trackEvent(eventName: string, parameters: AnalyticsEventParams = {}): void {
-    if (typeof window === "undefined") {
+    if (typeof window === "undefined" || !acceptedCategory("analytics")) {
         return;
     }
 
