@@ -1,6 +1,6 @@
-# @niagads/analytics
+# Analytics utilities
 
-Shared analytics tracking package for NIAGADS applications.
+Shared analytics utilities in `@niagads/common` for NIAGADS applications.
 
 ## Overview
 
@@ -11,7 +11,7 @@ The integration uses:
 - **Google Tag Manager (GTM)** to manage tracking configuration and forward events.
 - **Google Analytics 4 (GA4)** to collect and report analytics data.
 - **@next/third-parties** to load GTM in Next.js applications.
-- **@niagads/analytics** to standardize event names and tracking functions.
+- **@niagads/common** to standardize event names and tracking functions.
 
 The goal is to maintain consistent analytics across applications while managing tracking configuration centrally.
 
@@ -21,7 +21,7 @@ The goal is to maintain consistent analytics across applications while managing 
 NIAGADS Application
         |
         v
-@niagads/analytics
+@niagads/common
     trackEvent()
         |
         v
@@ -43,7 +43,7 @@ Google Tag Manager is responsible for processing those events and forwarding the
 For applications within the monorepo:
 
 ```bash
-npm install --workspace niagads-main @niagads/analytics@0.1.0
+npm install --workspace niagads-main @niagads/common
 ```
 
 Replace `niagads-main` with the relevant workspace name.
@@ -54,23 +54,23 @@ The shared analytics package is framework-independent and can be used by other b
 
 ## Next.js Integration
 
-Add Google Tag Manager to the application's root layout:
+Pass the GTM container ID from the server layout to the application's consent component. It loads GTM after analytics consent:
 
 ```tsx
-import { GoogleTagManager } from "@next/third-parties/google";
+import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
 
 export default function RootLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+    const gtmId = process.env.GTM_ID;
 
     return (
         <html lang="en">
             <body>
                 {children}
-                {gtmId && <GoogleTagManager gtmId={gtmId} />}
+                <CookieConsent gtmId={gtmId} />
             </body>
         </html>
     );
@@ -80,14 +80,14 @@ export default function RootLayout({
 Configure the container ID in the application's `.env.local` file:
 
 ```dotenv
-NEXT_PUBLIC_GTM_ID=GTM-XXXXXXXX
+GTM_ID=GTM-XXXXXXXX
 ```
 
 Replace the placeholder with the actual GTM container ID.
 
 Restart the development server after changing environment variables.
 
-If `NEXT_PUBLIC_GTM_ID` is undefined or empty, the component will not load GTM.
+If `GTM_ID` is undefined or empty, the component will not load GTM.
 
 For deployment, configure the environment variable in the hosting environment before building the application.
 
@@ -101,7 +101,7 @@ Import the shared tracking function and event definitions:
 import {
     trackEvent,
     ANALYTICS_EVENTS,
-} from "@niagads/analytics";
+} from "@niagads/common";
 ```
 
 ### Example: Resource Click
@@ -276,19 +276,12 @@ Only collect information necessary to understand application usage and improve t
 From the monorepo root:
 
 ```bash
-npm run build --workspace @niagads/analytics
+npm run build --workspace @niagads/common
 ```
 
 The package uses TypeScript and Rollup.
 
-The build generates:
-
-```text
-dist/
-├── index.js
-├── index.js.map
-└── index.d.ts
-```
+The Common build includes the analytics utilities and their type declarations in `dist/`.
 
 The generated files are not committed to the repository.
 
@@ -298,7 +291,7 @@ After modifying the shared analytics package, rebuild it before testing changes 
 
 ### Completed
 
-- Shared `@niagads/analytics` package implemented.
+- Shared analytics utilities provided by `@niagads/common`.
 - TypeScript and Rollup build configured and verified.
 - Google Tag Manager integrated into NIAGADS Main using `@next/third-parties`.
 - Development page-view tracking verified.
