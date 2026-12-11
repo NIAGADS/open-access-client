@@ -22,7 +22,11 @@ for (const section of ["dependencies", "devDependencies"]) {
             });
 
             if (result.status === 0 && result.stdout.trim()) {
-                pkg[section][name] = "canary";
+                pkg[section][name] = result.stdout.trim();
+                // add overrides to ensure that nested package dependencies also use canary
+                // e.g., Charts -> UI, Table -> Common/UI
+                pkg.overrides ??= {};
+                pkg.overrides[name] = `$${name}`;
             }
         }
     }
