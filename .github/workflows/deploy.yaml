@@ -54,11 +54,7 @@ jobs:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: ${{ case(
-              inputs.env == 'production', 'arn:aws:iam::202378094316:role/oa-client-deploy-zosma',
-              github.ref == 'staging', 'arn:aws:iam::202378094316:role/oa-client-deploy-chertan',
-              ''
-            ) }}
+          role-to-assume: ${{ inputs.env == 'production' && 'arn:aws:iam::202378094316:role/oa-client-deploy-zosma' || 'arn:aws:iam::202378094316:role/oa-client-deploy-chertan' }}
           role-session-name: gh-oa-deploy-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
 
@@ -68,6 +64,7 @@ jobs:
           APP: ${{ inputs.app }}
           ENV: ${{ inputs.env }}
           VERSION: ${{ inputs.version }}
+          SSM_DOCUMENT: ${{ inputs.env == 'production' && 'OA-Client-Deploy-Production' || 'OA-Client-Deploy' }}
         run: |
           set -euo pipefail
 

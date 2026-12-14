@@ -41,6 +41,12 @@ else
 fi
 
 echo "Building image for $APP";
+
+case "$ENVIRONMENT" in
+    staging)    export BUILD=staging ;;
+    production) export BUILD=prod ;;
+esac
+
 docker compose build $APP;
 
 if [ $? -ne 0 ]; then
