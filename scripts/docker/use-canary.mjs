@@ -1,15 +1,16 @@
 /**
- * Rewrites @niagads/* dependencies to use the npm `canary` tag during
- * non-production builds when that tag exists. Dependencies without a
- * published canary version retain their configured version range.
+ * Rewrites @niagads/* dependencies to use the npm `canary` tag when that tag
+ * exists. Dependencies without a published canary version retain their
+ * configured version range.
+ *
+ * Production builds use canary too, for now: the newest real release on npm
+ * (0.2.2, August 2026) is older than the code the apps import. Put back the
+ * `if (process.env.BUILD_ENV === "prod") process.exit(0);` check once the
+ * packages have a new real release.
  */
 
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
-
-if (process.env.BUILD_ENV === "prod") {
-    process.exit(0);
-}
 
 const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
 
