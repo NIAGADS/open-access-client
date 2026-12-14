@@ -55,7 +55,7 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "Tagging image";
-docker tag client-app-$APP:$ENVIRONMENT $ECR_REGISTRY/$APP-$ENVIRONMENT:$TAG;
+docker tag client-app-$APP:$BUILD $ECR_REGISTRY/$APP-$ENVIRONMENT:$TAG;
 
 if [ $? -ne 0 ]; then
     echo "ERROR: tagging image failed!"
