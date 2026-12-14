@@ -6,7 +6,7 @@
 # this file can't keep an unmerged PR out. What keeps it out is AWS and the `staging` environment,
 # which accept only refs/heads/main.
 
-name: Staging Release
+name: Production Release
 
 on:
   workflow_dispatch:
