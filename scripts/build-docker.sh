@@ -41,6 +41,12 @@ else
 fi
 
 echo "Building image for $APP";
+
+case "$ENVIRONMENT" in
+    staging)    export BUILD=staging ;;
+    production) export BUILD=prod ;;
+esac
+
 docker compose build $APP;
 
 if [ $? -ne 0 ]; then
@@ -49,7 +55,7 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "Tagging image";
-docker tag client-app-$APP:$ENVIRONMENT $ECR_REGISTRY/$APP-$ENVIRONMENT:$TAG;
+docker tag client-app-$APP:$BUILD $ECR_REGISTRY/$APP-$ENVIRONMENT:$TAG;
 
 if [ $? -ne 0 ]; then
     echo "ERROR: tagging image failed!"
