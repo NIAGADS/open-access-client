@@ -1,6 +1,6 @@
 {
     "name": "@niagads/table",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "repository": {
         "type": "git",
         "url": "https://github.com/NIAGADS/open-access-client.git"
@@ -28,8 +28,8 @@
         "typescript": "^5"
     },
     "dependencies": {
-        "@niagads/common": "^0.2.1",
-        "@niagads/ui": "^0.2.1",
+        "@niagads/common": "^0.2.2",
+        "@niagads/ui": "^0.2.2",
         "@tanstack/match-sorter-utils": "^8.19.4",
         "@tanstack/react-table": "^8.11.8",
         "compromise": "^14.20.0",
