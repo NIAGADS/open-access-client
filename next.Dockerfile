@@ -30,7 +30,7 @@ ARG APP_DIR
 COPY apps/${APP_DIR}/ .
 COPY --from=scripts use-canary.mjs /tmp/use-canary.mjs
 
-# 1. substitute canary versions for @niagads packages (staging and, for now, production builds)
+# 1. substitute canary versions for @niagads packages for staging builds
 
 RUN node /tmp/use-canary.mjs \
     && npm install --package-lock=false
