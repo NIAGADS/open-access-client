@@ -1,6 +1,6 @@
 {
     "name": "@niagads/charts",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "description": "NIAGADS Common Charting React Component Library",
     "repository": {
         "type": "git",
@@ -37,8 +37,8 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@niagads/common": "^0.2.3",
-        "@niagads/ui": "^0.2.3",
+        "@niagads/common": "^0.2.4",
+        "@niagads/ui": "^0.2.4",
         "d3": "^7.8.0",
         "export-from-json": "git+https://github.com/NIAGADS/export-from-json.git#niagads",
         "swr": "^2.3.6",
