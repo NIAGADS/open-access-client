@@ -12,8 +12,7 @@ export default function NotFound() {
             <h1>Page not found</h1>
 
             <p className="text-lg">
-                The page you are looking for may have been moved,
-                removed, or is no longer available.
+                The page you are looking for may have been moved, removed, or is no longer available.
             </p>
 
             <div className={styles["actions"]}>
