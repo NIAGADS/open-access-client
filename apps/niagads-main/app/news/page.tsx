@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { NewsArchive } from "@/components/News/NewsArchive";
 import { Suspense } from "react";
 import styles from "./news-page.module.css";
+import { URLS } from "@/data/url_ref";
 
 export const metadata: Metadata = {
     title: "News | NIAGADS",
@@ -37,7 +38,7 @@ export default function NewsPage() {
 
                             <div className={styles["social-links"]}>
                                 <a
-                                    href="https://bsky.app/profile/niagads.bsky.social"
+                                    href={URLS.BLUESKY}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className={styles["social-link"]}
@@ -47,7 +48,7 @@ export default function NewsPage() {
                                 </a>
 
                                 <a
-                                    href="https://x.com/NIAGADS"
+                                    href={URLS.X}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className={styles["social-link"]}

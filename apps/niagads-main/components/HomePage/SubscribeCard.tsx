@@ -1,5 +1,6 @@
 import { ArrowRight, Mail } from "lucide-react";
 import styles from "./subscribe-card.module.css";
+import { URLS } from "@/data/url_ref";
 
 export const SubscribeCard = () => {
     return (
@@ -16,7 +17,7 @@ export const SubscribeCard = () => {
             <p className={styles["subscribe-card-description"]}>Get NIAGADS news and updates.</p>
 
             <a
-                href="https://eepurl.com/iA04J-"
+                href={URLS.NEWSLETTER_SUBSCRIBE}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles["subscribe-button"]}

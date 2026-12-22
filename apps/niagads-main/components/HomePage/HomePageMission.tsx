@@ -3,46 +3,47 @@ import Link from "next/link";
 import { SubscribeCard } from "./SubscribeCard";
 import styles from "./home-page-mission.module.css";
 import { ArrowRight } from "lucide-react";
+import { URLS } from "@/data/url_ref";
 
 const partners = [
     {
         name: "National Institute on Aging",
-        href: "https://www.nia.nih.gov/",
+        href: URLS.NIA,
     },
     {
         name: "University of Pennsylvania",
         logo: "/partners/penn.svg",
-        href: "https://www.pennmedicine.org/",
+        href: URLS.PENN_MEDICINE,
     },
     {
         name: "Alzheimer's Disease Sequencing Project",
         logo: "/partners/adsp.svg",
-        href: "https://adseq.org/",
+        href: URLS.ADSP,
     },
     {
         name: "Alzheimer's Disease Genetics Consortium",
         logo: "/partners/adgc.svg",
-        href: "https://www.adgenetics.org/",
+        href: URLS.ADGC,
     },
     {
         name: "AD Knowledge Portal",
         logo: "/partners/ad-knowledge-portal.svg",
-        href: "https://adknowledgeportal.synapse.org/",
+        href: URLS.AD_KNOWLEDGE_PORTAL,
     },
     {
         name: "National Alzheimer's Coordinating Center",
         logo: "/partners/NACC.png",
-        href: "https://www.naccdata.org/",
+        href: URLS.NACC,
     },
     {
         name: "National Centralized Repository for Alzheimer's Disease",
         logo: "/partners/ncrad.png",
-        href: "https://www.ncrad.iu.edu/",
+        href: URLS.NCRAD,
     },
     {
         name: "NIA-AD Family Based Study",
         logo: "/partners/ALZFBS.png",
-        href: "https://www.alzheimersfamilystudy.org/index.html",
+        href: URLS.ALZHEIMERS_FAMILY_STUDY,
     },
 ];
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/ContactPage/ContactPage";
+import { URLS } from "@/data/url_ref";
 
 export const metadata: Metadata = {
     title: "Contact Us | NIAGADS",
@@ -10,7 +11,7 @@ export default function Page() {
     return (
         <main>
             <div className="content-section content-section-centered">
-                <ContactPage helpHoursUrl="https://bookings.cloud.microsoft/book/NIAGADS11HelpHours@PennMedicine.onmicrosoft.com/?ismsaljsauthenabled=true" />
+                <ContactPage helpHoursUrl={URLS.HELP_HOURS} />
             </div>
         </main>
     );

@@ -1,16 +1,12 @@
 import { Database, Dna, Upload } from "lucide-react";
 
 import styles from "./hero-quick-links.module.css";
+import { URLS } from "@/data/url_ref";
 
 export const HeroQuickLinks = () => {
     return (
         <div className={styles["hero-quick-links"]}>
-            <a
-                href="https://dss.niagads.org/datasets/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles["hero-quick-link"]}
-            >
+            <a href={URLS.DSS_DATASETS} target="_blank" rel="noopener noreferrer" className={styles["hero-quick-link"]}>
                 <span className={styles["hero-quick-link-icon"]} aria-hidden="true">
                     <Database />
                 </span>
@@ -18,7 +14,7 @@ export const HeroQuickLinks = () => {
                 <span className={styles["hero-quick-link-arrow"]}>→</span>
             </a>
             <a
-                href="https://niagads.scrollhelp.site/support/data-submission"
+                href={URLS.DATA_SUBMISSION}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles["hero-quick-link"]}
@@ -30,7 +26,7 @@ export const HeroQuickLinks = () => {
                 <span className={styles["hero-quick-link-arrow"]}>→</span>
             </a>
             <a
-                href="https://adsp.niagads.org/"
+                href={URLS.ADSP_DATA_PORTAL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles["hero-quick-link"]}
