@@ -21,7 +21,8 @@ export const URLS: Record<string, string> = {
     CODE_OF_CONDUCT: "https://niagads.scrollhelp.site/support/code-of-conduct",
     NEWS_API: "https://dss.niagads.org/wp-json/wp/v2",
     MESH: "https://www.ncbi.nlm.nih.gov/mesh",
-    HELP_HOURS: "https://bookings.cloud.microsoft/book/NIAGADS11HelpHours@PennMedicine.onmicrosoft.com/?ismsaljsauthenabled=true",
+    HELP_HOURS:
+        "https://bookings.cloud.microsoft/book/NIAGADS11HelpHours@PennMedicine.onmicrosoft.com/?ismsaljsauthenabled=true",
     BLUESKY: "https://bsky.app/profile/niagads.bsky.social",
     X: "https://x.com/NIAGADS",
     DATA_SUBMISSION: "https://niagads.scrollhelp.site/support/data-submission",

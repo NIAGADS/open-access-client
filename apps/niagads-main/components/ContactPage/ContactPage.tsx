@@ -11,19 +11,14 @@ export const ContactPage = ({ helpHoursUrl }: ContactPageProps) => {
         <div className={styles["contact-page"]}>
             <header className={styles["contact-page-header"]}>
                 <h1>Contact Us</h1>
-               <p>
+                <p>
                     Have questions about NIAGADS? Start by browsing our{" "}
-                    <a
-                        href={URLS.FAQ}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <a href={URLS.FAQ} target="_blank" rel="noopener noreferrer">
                         Frequently Asked Questions
                         <ArrowUpRight size={14} aria-hidden="true" />
                     </a>{" "}
-                    for information about our resources, tools, and data access.
-                    For additional assistance, our team is available by email or
-                    through scheduled help sessions.
+                    for information about our resources, tools, and data access. For additional assistance, our team is
+                    available by email or through scheduled help sessions.
                 </p>
             </header>
 

@@ -6,12 +6,7 @@ import { URLS } from "@/data/url_ref";
 export const HeroQuickLinks = () => {
     return (
         <div className={styles["hero-quick-links"]}>
-            <a
-                href={URLS.DSS_DATASETS}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles["hero-quick-link"]}
-            >
+            <a href={URLS.DSS_DATASETS} target="_blank" rel="noopener noreferrer" className={styles["hero-quick-link"]}>
                 <span className={styles["hero-quick-link-icon"]} aria-hidden="true">
                     <Database />
                 </span>
