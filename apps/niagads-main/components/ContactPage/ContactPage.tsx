@@ -1,5 +1,6 @@
 import { ArrowUpRight, CalendarDays, Mail } from "lucide-react";
 import styles from "./contact-page.module.css";
+import { URLS } from "@/data/url_ref";
 
 interface ContactPageProps {
     helpHoursUrl: string;
@@ -10,9 +11,19 @@ export const ContactPage = ({ helpHoursUrl }: ContactPageProps) => {
         <div className={styles["contact-page"]}>
             <header className={styles["contact-page-header"]}>
                 <h1>Contact Us</h1>
-                <p>
-                    Have questions about NIAGADS? Our team can help with general inquiries, technical support, and data
-                    access questions.
+               <p>
+                    Have questions about NIAGADS? Start by browsing our{" "}
+                    <a
+                        href={URLS.FAQ}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Frequently Asked Questions
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>{" "}
+                    for information about our resources, tools, and data access.
+                    For additional assistance, our team is available by email or
+                    through scheduled help sessions.
                 </p>
             </header>
 
@@ -26,8 +37,8 @@ export const ContactPage = ({ helpHoursUrl }: ContactPageProps) => {
                         For questions about NIAGADS resources, tools, or data access requests, email our team. A staff
                         member will follow up with you.
                     </p>
-                    <a className={styles["contact-link"]} href="mailto:help@niagads.org">
-                        help@niagads.org
+                    <a className={styles["contact-link"]} href={URLS.HELP_EMAIL}>
+                        {URLS.HELP_EMAIL.replace("mailto:", "")}
                         <ArrowUpRight size={18} aria-hidden="true" />
                     </a>
                 </section>

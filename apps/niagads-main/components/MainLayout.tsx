@@ -9,6 +9,7 @@ import React, { type ReactNode } from "react";
 import logo from "@public/niagads-logo.svg";
 import { usePathname } from "next/navigation";
 import { showPreferences } from "vanilla-cookieconsent";
+import { URLS } from "@/data/url_ref";
 
 interface MainLayoutProps {
     children: ReactNode;
@@ -18,11 +19,6 @@ const navigationLinks = [
     { text: "About", url: "/about" },
     { text: "News", url: "/news" },
     { text: "Publications", url: "/publications" },
-    // {
-    //     text: "Cite and Acknowledge",
-    //     url: "https://niagads.scrollhelp.site/support/acknowledging-and-citing-niagads-and-datasets",
-    // },
-    { text: "Help", url: "https://niagads.scrollhelp.site/support", external: true },
     { text: "Contact", url: "/contact-us" },
 ];
 
@@ -63,7 +59,7 @@ export const MainLayoutContent = ({ children }: MainLayoutProps) => {
                     { display: "Cookie Settings", onClick: () => showPreferences() },
                     {
                         display: "Terms",
-                        url: "https://niagads.scrollhelp.site/support/code-of-conduct",
+                        url: URLS.CODE_OF_CONDUCT,
                         external: true,
                     },
                 ]}
